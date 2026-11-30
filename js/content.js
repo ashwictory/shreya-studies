@@ -1,0 +1,287 @@
+/*
+ * Content library — lessons and activities keyed by subject.
+ * Activity types: 'quiz' (multiple choice), 'match' (tap-to-pair),
+ * 'teachback' (explain in your own words).
+ */
+const CONTENT = {
+
+  /* ---------------- MATH: FRACTIONS (3.NS.3) ---------------- */
+  fractions: {
+    label: 'Fractions', icon: '🍕', color: '#ff8a3d',
+    learn: {
+      'frac-learn-1': {
+        title: 'What is a fraction?',
+        html: `<p>A <b>fraction</b> is a piece of something whole!</p>
+          <p>Imagine a pizza cut into <b>4 equal slices</b>. If you eat 1 slice, you ate <b>1 out of 4</b> slices. We write that as <b>1/4</b>.</p>
+          <ul><li>The <b>numerator</b> (top number) tells how many pieces you have.</li>
+          <li>The <b>denominator</b> (bottom number) tells how many equal pieces the whole was cut into.</li></ul>
+          <p>3/4 means: 3 pieces out of 4 equal pieces. 🍕</p>`
+      },
+      'frac-learn-2': {
+        title: 'Improper fractions & mixed numbers',
+        html: `<p>Usually the top number is smaller than the bottom (like 3/4). That's a <b>proper fraction</b> — less than 1 whole.</p>
+          <p>But what if you have <b>5 slices of pizza cut in quarters</b>? That's more than 1 whole pizza! We call 5/4 an <b>improper fraction</b>.</p>
+          <p>We can also say it as a <b>mixed number</b>: 5/4 = <b>1 1/4</b> (one whole pizza AND 1 more slice).</p>
+          <p>To change an improper fraction to a mixed number: ask "how many WHOLES fit?" 5/4 → four 4ths make 1 whole, so 5/4 = 1 1/4. ✨</p>`
+      },
+      'frac-learn-3': {
+        title: 'Comparing fractions',
+        html: `<p>Which is more: 3/8 of a candy bar or 5/8? Same size pieces — so <b>5/8 is more</b> (more pieces of the same size).</p>
+          <p>Watch out! With <b>different</b> denominators it flips: 1/2 of a pizza is bigger than 1/8 of a pizza. A bigger bottom number means <b>smaller pieces</b>!</p>
+          <p>Handy benchmarks: <b>1/2</b> is exactly half. If the top is half the bottom (like 5/10), the fraction equals 1/2. If top = bottom (like 6/6), it's 1 whole.</p>`
+      }
+    },
+    activities: {
+      'frac-quiz-basics': { type: 'quiz', title: 'Fraction Basics', questions: [
+        { q: 'A pizza is cut into 4 equal slices. You eat 1 slice. What fraction did you eat?', choices: ['1/4', '1/3', '4/1', '3/4'], answer: 0, explain: '1 slice out of 4 equal slices = 1/4.' },
+        { q: 'In the fraction 3/8, what does the 8 (bottom number) tell you?', choices: ['How many pieces you have', 'How many equal pieces the whole is cut into', 'How old the pizza is', 'How many toppings'], answer: 1, explain: 'The denominator tells how many equal parts make the whole.' },
+        { q: '2 out of 5 equal parts are colored. What fraction is colored?', choices: ['5/2', '2/5', '1/5', '2/3'], answer: 1, explain: '2 colored parts out of 5 equal parts = 2/5.' },
+        { q: 'What is the numerator in 7/10?', choices: ['10', '7', '17', '70'], answer: 1, explain: 'The numerator is the top number: 7.' },
+        { q: 'You eat ALL 4 slices of a pizza cut into 4. What fraction did you eat?', choices: ['1/4', '4/1', '4/4 (one whole pizza!)', '3/4'], answer: 2, explain: '4 out of 4 parts = 1 whole.' },
+        { q: 'Which of these is a proper fraction (less than 1 whole)?', choices: ['7/4', '9/2', '3/4', '6/3'], answer: 2, explain: 'In 3/4 the top is smaller than the bottom, so it is less than 1 whole.' }
+      ]},
+      'frac-quiz-improper': { type: 'quiz', title: 'Improper Fractions & Mixed Numbers', questions: [
+        { q: 'What is 7/4 as a mixed number?', choices: ['1 3/4', '7 1/4', '1 1/4', '2 3/4'], answer: 0, explain: '4/4 makes 1 whole, with 3/4 left over: 1 3/4.' },
+        { q: 'What is 2 1/2 as an improper fraction?', choices: ['4/2', '5/2', '2/5', '3/2'], answer: 1, explain: '2 wholes = 4/2, plus 1/2 more = 5/2.' },
+        { q: 'What is 11/3 as a mixed number?', choices: ['3 2/3', '2 3/3', '1 8/3', '3 1/3'], answer: 0, explain: '3/3+3/3+3/3 = 9/3 = 3 wholes, with 2/3 left: 3 2/3.' },
+        { q: 'What is 10/5?', choices: ['5', '2', '1/2', '10 1/5'], answer: 1, explain: 'Five 5ths make 1 whole, so ten 5ths make 2 wholes.' },
+        { q: 'What is 1 2/3 as an improper fraction?', choices: ['2/3', '3/3', '5/3', '6/3'], answer: 2, explain: '1 whole = 3/3, plus 2/3 = 5/3.' },
+        { q: 'Is 9/8 more or less than 1 whole?', choices: ['Less than 1', 'More than 1', 'Exactly 1', 'You cannot tell'], answer: 1, explain: '8/8 would be 1 whole, and 9/8 is one piece MORE.' }
+      ]},
+      'frac-quiz-compare': { type: 'quiz', title: 'Comparing Fractions', questions: [
+        { q: 'Which is more candy: 3/8 of a bar or 5/8 of the same bar?', choices: ['3/8', '5/8', 'They are the same'], answer: 1, explain: 'Same size pieces — 5 pieces is more than 3.' },
+        { q: 'Which is smaller: 2/3 or 1/3?', choices: ['2/3', '1/3', 'The same'], answer: 1, explain: 'Same size pieces — 1 piece is less than 2.' },
+        { q: 'Which is bigger: 1/2 of a pizza or 1/8 of a pizza?', choices: ['1/2', '1/8', 'They are the same'], answer: 0, explain: 'Bigger bottom number = smaller pieces! 1/2 is much bigger than 1/8.' },
+        { q: 'Which fraction is exactly 1 whole?', choices: ['6/6', '6/1', '1/6', '5/6'], answer: 0, explain: 'When top = bottom, you have the whole thing.' },
+        { q: 'Which fraction is exactly one half?', choices: ['5/10', '5/9', '2/10', '10/5'], answer: 0, explain: '5 is half of 10, so 5/10 = 1/2.' }
+      ]},
+      'frac-match-equals': { type: 'match', title: 'Fraction Match-Up', instructions: 'Tap a fraction, then tap the one that equals it!', pairs: [
+        ['1/2', '5/10'], ['2/3', '4/6'], ['1 whole', '8/8'], ['1/4', '2/8'], ['3/3', '1 whole pizza']
+      ]},
+      'frac-practice-test': { type: 'quiz', title: '🍕 Fractions Practice Test', practice: true, questions: [
+        { q: 'Which fraction shows 3 parts shaded out of 8 equal parts?', choices: ['8/3', '3/8', '3/5', '11/8'], answer: 1, explain: 'Shaded parts on top, total parts on bottom: 3/8.' },
+        { q: 'What is 9/4 as a mixed number?', choices: ['2 1/4', '1 5/4', '2 4/9', '1 1/4'], answer: 0, explain: '8/4 = 2 wholes, with 1/4 left: 2 1/4.' },
+        { q: 'What is 3 1/2 as an improper fraction?', choices: ['6/2', '7/2', '3/2', '4/2'], answer: 1, explain: '3 wholes = 6/2, plus 1/2 = 7/2.' },
+        { q: 'Which is more: 7/10 or 3/10?', choices: ['7/10', '3/10', 'The same'], answer: 0, explain: 'Same denominator — more tenths is more.' },
+        { q: 'Which is more: 1/3 or 1/6?', choices: ['1/6', '1/3', 'The same'], answer: 1, explain: 'Thirds are bigger pieces than sixths, so 1/3 is more.' },
+        { q: 'Which fraction equals 1 whole?', choices: ['4/4', '4/8', '8/4', '1/4'], answer: 0, explain: 'Top = bottom means the whole thing.' },
+        { q: 'What is 6/2?', choices: ['3', '2/6', '2', '1/3'], answer: 0, explain: 'Two 2nds per whole... six 2nds make 3 wholes!' },
+        { q: 'What is 8/3 as a mixed number?', choices: ['2 2/3', '3 2/3', '2 1/3', '1 5/3'], answer: 0, explain: '6/3 = 2 wholes, 2/3 left: 2 2/3.' },
+        { q: 'Which is exactly one half?', choices: ['4/8', '4/6', '8/4', '2/8'], answer: 0, explain: '4 is half of 8, so 4/8 = 1/2.' },
+        { q: 'Sara ate 2/4 of a sandwich. Ben ate 1/2 of the same kind. Who ate more?', choices: ['Sara', 'Ben', 'They ate the same amount'], answer: 2, explain: '2/4 = 1/2 — they ate the same!' },
+        { q: 'Which is a proper fraction?', choices: ['5/3', '2/2', '1/5', '7/7'], answer: 2, explain: '1/5 is less than 1 whole; the others are 1 or more.' },
+        { q: '10/4 = ?', choices: ['2 2/4', '1 6/4', '2 1/4', '4 10'], answer: 0, explain: '8/4 = 2 wholes, 2/4 left: 2 2/4.' }
+      ]}
+    }
+  },
+
+  /* ---------------- MATH: GEOMETRY (3.MG.4) — review ---------------- */
+  geometry: {
+    label: 'Geometry', icon: '🔷', color: '#4d9fff',
+    learn: {
+      'geo-learn-1': {
+        title: 'Polygons',
+        html: `<p>A <b>polygon</b> is a closed, flat shape with <b>straight sides</b>. A circle is NOT a polygon (no straight sides!).</p>
+        <ul><li>Triangle = 3 sides</li><li>Quadrilateral = 4 sides (squares and rectangles are quadrilaterals!)</li><li>Pentagon = 5, Hexagon = 6, Octagon = 8</li></ul>
+        <p>You can <b>combine</b> shapes (2 squares side by side make a rectangle) or <b>subdivide</b> them (cut a square in half to get 2 rectangles).</p>`
+      }
+    },
+    activities: {
+      'geo-quiz': { type: 'quiz', title: 'Polygon Power', questions: [
+        { q: 'How many sides does a triangle have?', choices: ['3', '4', '5', '6'], answer: 0, explain: 'TRI means three — like tricycle!' },
+        { q: 'Is a square a rectangle?', choices: ['Yes', 'No'], answer: 0, explain: 'A square has 4 sides and right angles, so it is a special rectangle.' },
+        { q: 'How many sides does a pentagon have?', choices: ['4', '5', '6', '8'], answer: 1, explain: 'PENTA means five.' },
+        { q: 'Which of these is NOT a polygon?', choices: ['Square', 'Triangle', 'Circle', 'Pentagon'], answer: 2, explain: 'A circle has no straight sides, so it is not a polygon.' },
+        { q: 'How many sides does an octagon have?', choices: ['6', '7', '8', '10'], answer: 2, explain: 'OCT means eight — like octopus with 8 arms!' },
+        { q: 'Two same-size squares pushed side by side make a…', choices: ['Triangle', 'Rectangle', 'Circle', 'Pentagon'], answer: 1, explain: 'Combining two squares makes a longer rectangle.' }
+      ]}
+    }
+  },
+
+  /* ---------------- SOCIAL STUDIES: ANCIENT EGYPT (SOL 3.4) ---------------- */
+  egypt: {
+    label: 'Ancient Egypt', icon: '🏺', color: '#e0b13a',
+    learn: {
+      'egy-learn-1': {
+        title: 'The Gift of the Nile',
+        html: `<p>Ancient Egypt was in <b>Africa</b>, in the <b>desert</b>. But a giant river ran right through it: the <b>Nile River</b> — the longest river in the world! It flows <b>north</b> into the Mediterranean Sea.</p>
+        <p>Every year the Nile <b>flooded</b>. When the water dried down, it left dark, soggy-rich mud — perfect soil for farming. That is why Egyptians called Egypt <b>"the gift of the Nile."</b></p>
+        <p>Without the river, Egypt would just be sand. With it: farms, food, and cities! 🌾</p>`
+      },
+      'egy-learn-2': {
+        title: 'Pharaohs and Pyramids',
+        html: `<p>Egypt was ruled by a king called a <b>pharaoh</b>. Egyptians believed the pharaoh was super-powerful — a god-king! Everyone followed the pharaoh's laws.</p>
+        <p>When a pharaoh died, they were buried in a <b>pyramid</b> — a giant stone tomb. The Great Pyramid at <b>Giza</b> was built with over 2 MILLION stone blocks, moved and stacked by thousands of Egyptian workers. No trucks, no cranes — just clever math, ramps, ropes and muscle!</p>`
+      },
+      'egy-learn-3': {
+        title: 'Daily Life in Egypt',
+        html: `<p>Most Egyptians were <b>farmers</b>. After the flood, they planted wheat and barley in the rich mud. To water crops far from the river, they used a <b>shaduf</b> — a cool lever with a bucket on one end for scooping water.</p>
+        <p>Only some Egyptians could read and write. Those kids went to special schools to become <b>scribes</b> — the writers and record-keepers. Scribes were very important people!</p>
+        <p>Society was like a pyramid too: pharaoh at the top, then priests and nobles, then scribes and craftspeople, and farmers at the bottom.</p>`
+      },
+      'egy-learn-4': {
+        title: 'Egyptian Inventions 🏆',
+        html: `<p>Ancient Egyptians invented amazing things we still use ideas from today:</p>
+        <ul><li><b>Hieroglyphics</b> — writing with picture symbols</li>
+        <li><b>Papyrus</b> — "paper" made from a river reed</li>
+        <li>A <b>365-day calendar</b> — 12 months of 30 days + 5 party days!</li>
+        <li><b>Math and medicine</b> — they could stitch wounds and set broken bones</li></ul>
+        <p>And when someone important died, they were made into a <b>mummy</b> — wrapped to preserve the body for the afterlife.</p>`
+      }
+    },
+    activities: {
+      'egypt-quiz-geo': { type: 'quiz', title: 'Egypt: Land of the River', questions: [
+        { q: 'Ancient Egypt was on which continent?', choices: ['Asia', 'Africa', 'Europe', 'South America'], answer: 1, explain: 'Egypt is in the northeast corner of Africa.' },
+        { q: 'What is the most important river in Egypt?', choices: ['Amazon', 'Mississippi', 'Nile', 'Danube'], answer: 2, explain: 'The Nile — the longest river in the world!' },
+        { q: 'Most of Egypt is covered by…', choices: ['Rainforest', 'Desert', 'Ice', 'Mountains'], answer: 1, explain: 'Egypt is mostly the Sahara desert.' },
+        { q: 'Why did Egyptians call their land "the gift of the Nile"?', choices: ['The river was fun for swimming', 'Boats were pretty', 'The flood left rich mud for farming', 'Fish were pets'], answer: 2, explain: 'The yearly flood left dark, rich soil for growing food.' },
+        { q: 'Which sea is at the north end of the Nile?', choices: ['Mediterranean Sea', 'Pacific Ocean', 'Lake Erie', 'Red Sea'], answer: 0, explain: 'The Nile flows north into the Mediterranean Sea.' },
+        { q: 'Which way does the Nile flow?', choices: ['From north to south', 'From south to north', 'In circles', 'East to west'], answer: 1, explain: 'Trick question! The Nile flows SOUTH to NORTH.' }
+      ]},
+      'egypt-quiz-life': { type: 'quiz', title: 'Life in Ancient Egypt', questions: [
+        { q: 'Who ruled Ancient Egypt?', choices: ['A president', 'A pharaoh', 'A queen bee', 'A mayor'], answer: 1, explain: 'The pharaoh was the king — Egyptians saw him as a god-king.' },
+        { q: 'What were pyramids used for?', choices: ['Houses', 'Granaries', 'Tombs for pharaohs', 'Schools'], answer: 2, explain: 'Pyramids were giant stone tombs for dead pharaohs.' },
+        { q: 'Who were the people who could read and write?', choices: ['Farmers', 'Scribes', 'Camels', 'Fishermen'], answer: 1, explain: 'Scribes went to school to be the writers and record-keepers.' },
+        { q: 'What is a shaduf?', choices: ['A kind of boat', 'A tool for lifting water to the crops', 'A dance', 'A sandwich'], answer: 1, explain: 'A shaduf is a lever with a bucket for watering crops.' },
+        { q: 'What did farmers do right after the Nile flooded?', choices: ['Planted crops in the rich mud', 'Went sledding', 'Built boats', 'Slept all year'], answer: 0, explain: 'The wet, rich mud was perfect for planting wheat and barley.' },
+        { q: 'The Great Pyramid at Giza was built by…', choices: ['Robots', 'Thousands of Egyptian workers', 'One very strong man', 'Aliens'], answer: 1, explain: 'Thousands of workers used ramps, ropes, sleds and teamwork.' }
+      ]},
+      'egypt-match': { type: 'match', title: 'Egypt Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
+        ['Hieroglyphics', 'Picture writing'], ['Papyrus', 'Paper from a reed'], ['Pharaoh', 'King of Egypt'], ['Shaduf', 'Water-lifting tool'], ['Scribe', 'Schooled writer'], ['Pyramid', 'Stone tomb']
+      ]},
+      'egypt-practice-test': { type: 'quiz', title: '🏺 Egypt Practice Test', practice: true, questions: [
+        { q: 'Papyrus was used to make…', choices: ['Paper', 'Pizza', 'Pillows', 'Paint'], answer: 0, explain: 'Papyrus reeds were pressed into an early paper.' },
+        { q: 'Egyptian picture-writing is called…', choices: ['Hieroglyphics', 'Alphabet soup', 'Calligraphy', 'Emoji'], answer: 0, explain: 'Hieroglyphics — writing with picture symbols.' },
+        { q: 'The Egyptian calendar had how many days?', choices: ['300', '362', '365', '400'], answer: 2, explain: '12 months of 30 days, plus 5 extra feast days = 365!' },
+        { q: 'Why did Egyptians make mummies?', choices: ['For scary stories', 'To preserve the body for the afterlife', 'To win contests', 'For dinner'], answer: 1, explain: 'They believed the body needed to be preserved for the afterlife.' },
+        { q: 'Which crop did Egyptian farmers grow?', choices: ['Wheat and barley', 'Pineapples', 'Coffee', 'Cocoa beans'], answer: 0, explain: 'Wheat and barley grew well in the rich flood mud — bread was a staple food.' },
+        { q: 'Egyptians called their rich, dark farm soil the "black land." Where did it come from?', choices: ['The desert', 'The Nile flood mud', 'Volcanoes', 'Rainbows'], answer: 1, explain: 'The yearly flood laid down dark, rich mud.' },
+        { q: 'The most powerful person in Egypt was the…', choices: ['Farmer', 'Scribe', 'Pharaoh', 'Camel'], answer: 2, explain: 'The pharaoh ruled everything and everyone.' },
+        { q: 'A shaduf helped farmers…', choices: ['Lift water to their crops', 'Write letters', 'Catch fish', 'Build pyramids'], answer: 0, explain: 'It is a lever with a bucket for moving river water.' },
+        { q: 'The Great Pyramid is located at…', choices: ['Giza', 'Paris', 'Rome', 'Athens'], answer: 0, explain: 'The Great Pyramid stands at Giza, near Cairo.' },
+        { q: 'Egypt is in the ____ of Africa.', choices: ['Northeast corner', 'Middle', 'Southern tip', 'It is not in Africa'], answer: 0, explain: 'Ancient Egypt sat in northeast Africa on the Nile.' }
+      ]}
+    }
+  },
+
+  /* ---------------- SCIENCE: ANIMAL ADAPTATIONS (SOL 3.4) — review ---------------- */
+  adaptations: {
+    label: 'Animal Adaptations', icon: '🦎', color: '#3fbf7f',
+    learn: {
+      'ada-learn-1': {
+        title: 'How animals survive',
+        html: `<p>An <b>adaptation</b> is a special feature or behavior that helps an animal survive in its home.</p>
+        <p><b>Physical</b> adaptations are body parts: thick fur for the cold, a long tongue for reaching bugs, stripes for <b>camouflage</b> (blending in).</p>
+        <p><b>Behavioral</b> adaptations are things animals DO: <b>migration</b> (traveling to warm places for winter), <b>hibernation</b> (a deep winter sleep), building nests.</p>
+        <p>And <b>fossils</b>? Those are clues from long ago — they tell us what animals lived way back then and what their world was like. 🦴</p>`
+      }
+    },
+    activities: {
+      'ada-quiz': { type: 'quiz', title: 'Adaptation Safari', questions: [
+        { q: 'A snowshoe rabbit\'s white winter coat helps it blend into snow. This is called…', choices: ['Camouflage', 'Migration', 'Hibernation', 'Vacation'], answer: 0, explain: 'Camouflage means blending in with your surroundings.' },
+        { q: 'Geese flying south for the winter is called…', choices: ['Hibernation', 'Migration', 'Camouflage', 'Adaptation'], answer: 1, explain: 'Migration is traveling to a warmer place for a season.' },
+        { q: 'A bear sleeping deeply all winter is…', choices: ['Migrating', 'Hibernating', 'Camouflaging', 'Camping'], answer: 1, explain: 'Hibernation is a long, deep sleep to save energy in winter.' },
+        { q: 'Which is a PHYSICAL adaptation?', choices: ['Building a nest', 'Thick fur', 'Moving to a warmer place', 'Singing at dawn'], answer: 1, explain: 'Thick fur is a body feature — physical. The others are behaviors.' },
+        { q: 'Fossils teach us about…', choices: ['What lived long ago', 'Next year\'s weather', 'Homework', 'Pizza toppings'], answer: 0, explain: 'Fossils are clues about plants and animals from long ago.' }
+      ]},
+      'ada-match': { type: 'match', title: 'Physical or Behavioral?', instructions: 'Tap an adaptation, then tap its type!', pairs: [
+        ['Thick fur', 'Physical'], ['Migration', 'Behavioral'], ['Camouflage coloring', 'Physical'], ['Hibernation', 'Behavioral'], ['Building a nest', 'Behavioral'], ['Long sticky tongue', 'Physical']
+      ]}
+    }
+  },
+
+  /* ---------------- LANGUAGE ARTS (Benchmark Unit 3) ---------------- */
+  ela: {
+    label: 'Language Arts', icon: '📚', color: '#a05ce6',
+    learn: {
+      'ela-learn-vocab': {
+        title: 'Voting & Rights Words',
+        html: `<p>This week's words are about <b>government and fairness</b>:</p>
+        <ul><li><b>vote</b> — to make a choice (like picking a class president!)</li>
+        <li><b>suffrage</b> — the RIGHT to vote</li><li><b>poll</b> — the place where people vote</li>
+        <li><b>amendment</b> — a change to the Constitution</li><li><b>monument</b> — a statue or building that honors someone</li>
+        <li><b>taxes</b> — money people pay the government</li><li><b>union</b> — people joined together as one</li>
+        <li><b>denied</b> — told "no"</li></ul>`
+      },
+      'ela-learn-pronouns': {
+        title: 'Pronouns: word stand-ins',
+        html: `<p>Saying "Maria… Maria… Maria" sounds silly. So we swap in a <b>pronoun</b>: "Maria lost her book. <b>She</b> bought a new one."</p>
+        <p>Pronouns: <b>he, she, it, they, we, I</b> — and <b>his, her, its, their, our</b> for showing whose.</p>
+        <p><b>Golden rule:</b> the pronoun must match its noun! One girl → <b>she</b>. Two dogs → <b>they</b>. "The dogs wagged <b>their</b> tails." 🐕🐕</p>`
+      },
+      'ela-learn-races': {
+        title: 'The R.A.C.E.S. writing plan',
+        html: `<p>When you answer a reading question in writing, use <b>R.A.C.E.S.</b>:</p>
+        <ul><li><b>R</b>estate the question</li><li><b>A</b>nswer it</li><li><b>C</b>ite proof from the text</li><li><b>E</b>xplain your proof</li><li><b>S</b>ummarize</li></ul>
+        <p>Example: <i>Why did Rosa Parks refuse to give up her seat?</i> "Rosa Parks refused because she believed the unfair law was wrong. The text says she was tired of being treated differently…" See? R, A, C, E! ✍️</p>`
+      }
+    },
+    activities: {
+      'ela-vocab-match': { type: 'match', title: 'Vocab Match', instructions: 'Tap a word, then tap its meaning!', pairs: [
+        ['vote', 'to make a choice'], ['suffrage', 'the right to vote'], ['amendment', 'a change to the Constitution'], ['monument', 'honors a person or event'], ['taxes', 'money paid to the government'], ['denied', 'told "no"']
+      ]},
+      'ela-vocab-quiz': { type: 'quiz', title: 'Vocab Pop Quiz', questions: [
+        { q: 'In 1920, women finally won the right to ___.', choices: ['suffrage', 'taxes', 'monuments', 'unions'], answer: 0, explain: 'Suffrage means the right to vote.' },
+        { q: 'The 15th Amendment said a person could not be ___ the vote because of race.', choices: ['denied', 'voted', 'polled', 'united'], answer: 0, explain: '"Denied" means told no.' },
+        { q: 'We stood in line at the ___ to choose our leaders.', choices: ['polls', 'monuments', 'taxes', 'unions'], answer: 0, explain: 'People vote at the polls.' },
+        { q: 'The Lincoln ___ honors President Lincoln.', choices: ['amendment', 'monument', 'suffrage', 'denied'], answer: 1, explain: 'A monument is a statue or building that honors someone.' },
+        { q: 'The states joined in a ___ to form one country.', choices: ['denial', 'poll', 'union', 'tax'], answer: 2, explain: 'A union is people (or states!) joined as one.' }
+      ]},
+      'ela-pronoun-quiz': { type: 'quiz', title: 'Pronoun Practice', questions: [
+        { q: 'Maria lost ___ book.', choices: ['her', 'their', 'its', 'our'], answer: 0, explain: 'One girl → her.' },
+        { q: 'The dogs wagged ___ tails.', choices: ['its', 'their', 'his', 'her'], answer: 1, explain: 'More than one dog → their.' },
+        { q: 'Ms. Lee is kind. ___ helps us every day.', choices: ['He', 'She', 'They', 'It'], answer: 1, explain: 'One person (Ms. Lee) → She.' },
+        { q: 'Sam and I finished ___ project.', choices: ['our', 'their', 'his', 'my'], answer: 0, explain: 'Sam AND I = we → our.' },
+        { q: 'Each of the boys brought ___ lunch.', choices: ['their', 'his', 'them', 'they'], answer: 1, explain: '"Each of the boys" means one boy at a time → his.' }
+      ]},
+      'ela-tense-quiz': { type: 'quiz', title: 'Verb Tense Time Machine', questions: [
+        { q: 'What is the past tense of "run"?', choices: ['runned', 'ran', 'running', 'will run'], answer: 1, explain: 'Irregular verb: run → ran.' },
+        { q: '"Tomorrow I ___ my grandma." Which fits?', choices: ['will visit', 'visited', 'visit yesterday', 'am visiting tomorrow-ago'], answer: 0, explain: '"Tomorrow" needs future tense: will visit.' },
+        { q: 'Which sentence is in the PAST tense?', choices: ['She sings.', 'She sang.', 'She will sing.', 'She is singing.'], answer: 1, explain: '"Sang" already happened — past tense.' },
+        { q: 'What is the past tense of "fly"?', choices: ['flied', 'flew', 'flying', 'will fly'], answer: 1, explain: 'Irregular: fly → flew.' },
+        { q: 'To make "play" future tense, you add…', choices: ['"will" before it', '"-ed" after it', '"yesterday"', 'nothing'], answer: 0, explain: 'Will + verb = future: will play.' }
+      ]}
+    }
+  },
+
+  /* ---------------- PHONICS (UFLI 124–127) ---------------- */
+  phonics: {
+    label: 'Word Power', icon: '🔤', color: '#f25c8a',
+    learn: {
+      'ph-learn-suffix': {
+        title: 'Suffixes: -ness, -ment, -able, -ible',
+        html: `<p>A <b>suffix</b> is letters added to the END of a word that change its meaning:</p>
+        <ul><li><b>-ness</b> = the state of being (kind → kindness)</li>
+        <li><b>-ment</b> = the result of doing (pay → payment)</li>
+        <li><b>-able / -ible</b> = able to be (fix → fixable, collect → collectible)</li></ul>
+        <p>dark + ness = <b>darkness</b> (the state of being dark!) 🌙</p>`
+      },
+      'ph-learn-prefix': {
+        title: 'Prefixes: uni-, bi-, tri-',
+        html: `<p>A <b>prefix</b> is letters added to the START of a word. Number prefixes:</p>
+        <ul><li><b>uni-</b> = one (uniform: everyone wears ONE look)</li>
+        <li><b>bi-</b> = two (bicycle: TWO wheels)</li>
+        <li><b>tri-</b> = three (triangle: THREE sides, triceratops: THREE horns!)</li></ul>`
+      }
+    },
+    activities: {
+      'ph-suffix-match': { type: 'match', title: 'Suffix Match', instructions: 'Tap a word, then tap what it means!', pairs: [
+        ['kindness', 'being kind'], ['payment', 'the paying'], ['readable', 'able to be read'], ['darkness', 'being dark'], ['enjoyment', 'the fun you feel'], ['accessible', 'able to be reached']
+      ]},
+      'ph-suffix-quiz': { type: 'quiz', title: 'Suffix Snap', questions: [
+        { q: 'Which suffix means "the state of being"?', choices: ['-ment', '-ness', '-able', 'uni-'], answer: 1, explain: '-ness: kind → kindness.' },
+        { q: 'fix + able = ?', choices: ['fixable', 'fixible', 'fixness', 'fixment'], answer: 0, explain: 'Able to be fixed = fixable.' },
+        { q: 'Which word means "the result of paying"?', choices: ['payable', 'payness', 'payment', 'payable'], answer: 2, explain: 'pay + -ment = payment.' },
+        { q: 'Which is spelled correctly?', choices: ['collectable only', 'collectible', 'collectness', 'collectment'], answer: 1, explain: 'collect + -ible = collectible.' },
+        { q: 'dark + ness = the state of being dark. What is "sweetness"?', choices: ['The state of being sweet', 'A sweet candy', 'Very sour', 'Able to be sweet'], answer: 0, explain: 'sweet + -ness = the state of being sweet.' }
+      ]},
+      'ph-prefix-quiz': { type: 'quiz', title: 'Prefix Pop', questions: [
+        { q: 'How many wheels does a BICYCLE have?', choices: ['One', 'Two', 'Three', 'Ten'], answer: 1, explain: 'bi- means two!' },
+        { q: 'How many sides does a TRIANGLE have?', choices: ['Two', 'Three', 'Four', 'One'], answer: 1, explain: 'tri- means three!' },
+        { q: 'Everyone in the team wears a UNIFORM so they all look like…', choices: ['One group', 'Two groups', 'Three groups'], answer: 0, explain: 'uni- means one — one look for all.' },
+        { q: 'A TRICERATOPS is famous for its three…', choices: ['Tails', 'Horns', 'Legs'], answer: 1, explain: 'tri- = three horns!' },
+        { q: 'A UNICYCLE has how many wheels?', choices: ['One', 'Two', 'Three'], answer: 0, explain: 'uni- = one.' }
+      ]}
+    }
+  }
+};
