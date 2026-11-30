@@ -5,27 +5,43 @@ const S = (() => {
   const $ = sel => document.querySelector(sel);
 
   let settings, state, plan, progress;
+  let mode = 'main'; // 'main' = today's hour, 'bonus' = extra missions from tomorrow's plan
 
   async function boot() {
     await Store.init();
     settings = Store.get('settings') || {};
     if (settings.dailyMinutes == null) { settings = { dailyMinutes: 60, noSchool: [] }; Store.set('settings', settings); }
     state = Store.get('state') || {};
-    if (!state.stars) { state = { stars: 0, streak: 0, lastCompleteDate: null, tvUnlockedFor: null, parentUnlockDate: null, retryQueue: {} }; Store.set('state', state); }
+    if (!state.stars) { state = { stars: 0, streak: 0, lastCompleteDate: null, tvUnlockedFor: null, parentUnlockDate: null, retryQueue: {}, rewardChoices: {} }; Store.set('state', state); }
     if (!state.retryQueue) state.retryQueue = {};
-    if (!Array.isArray(Store.get('rewards'))) Store.set('rewards', [
-      { id: 'tv', name: 'TV time', icon: '📺', starCost: 0, note: 'Unlocked by finishing today’s hour' }
+    if (!state.rewardChoices) state.rewardChoices = {};
+    const rewards = Store.get('rewards');
+    if (!Array.isArray(rewards)) Store.set('rewards', [
+      { id: 'tv', name: 'TV time', icon: '📺', starCost: 0 },
+      { id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }
     ]);
+    else if (!rewards.some(r => r.id === 'dinner')) { rewards.push({ id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }); Store.set('rewards', rewards); }
+    // persistent home button (so she's never stuck on a screen)
+    document.addEventListener('click', e => {
+      if (e.target.closest('.home-fab')) {
+        if (confirm('Go home? Finished missions are saved.')) { mode = 'main'; renderHome(); }
+      }
+    });
     render();
   }
 
-  function saveProgress() { Store.set('progress/' + today(), progress); }
+  function saveProgress() {
+    Store.set((mode === 'bonus' ? 'progress-bonus/' : 'progress/') + today(), progress);
+  }
   function saveState() { Store.set('state', state); }
 
   function isNoSchool() { return (settings.noSchool || []).includes(today()); }
-  function isDoneToday() { return progress && progress.completed; }
+  function isDoneToday() { return mode === 'main' && progress && progress.completed; }
+  function parentUnlocked() { return state.parentUnlockDate === today(); }
+  function bonusRecord() { return Store.get('progress-bonus/' + today()); }
+  function bonusDone() { const b = bonusRecord(); return b && b.completed; }
   function isLocked() {
-    return isDoneToday() && !(state.parentUnlockDate === today());
+    return isDoneToday() && !parentUnlocked();
   }
   function skippedToday() { return progress && progress.skipped; }
 
@@ -64,9 +80,9 @@ const S = (() => {
   /* ---------------- HOME ---------------- */
   function render() {
     progress = Store.get('progress/' + today());
-    if (isLocked()) return renderDoneScreen(true);
-    if (skippedToday()) return renderSkipped();
-    if (progress && progress.blocksDone && progress.blocksDone.length > 0 && !isDoneToday()) return renderOrder(true);
+    if (isDoneToday() && !parentUnlocked()) return renderDoneScreen(true);
+    if (skippedToday() && !parentUnlocked()) return renderSkipped();
+    if (mode === 'main' && progress && progress.blocksDone && progress.blocksDone.length > 0 && !isDoneToday()) return renderOrder(true);
     renderHome();
   }
 
@@ -82,13 +98,16 @@ const S = (() => {
         (d === 0 ? '<b>TODAY!</b>' : d === 1 ? '<b>tomorrow!</b>' : `in <b>${d} days</b>`) + '</div>';
     }).join('');
 
-    let rewardShelf = (Store.get('rewards') || []).map(r => {
-      const owned = r.id === 'tv' ? (tvToday || tvTmrw) : state.stars >= r.starCost;
-      return `<div class="reward ${owned ? 'owned' : ''}"><span class="reward-icon">${r.icon}</span><span>${App.esc(r.name)}</span>` +
-        (r.id === 'tv'
-          ? `<small>${tvToday ? 'unlocked today!' : tvTmrw ? 'unlocked tomorrow!' : 'finish today’s hour'}</small>`
-          : `<small>${r.starCost} ⭐</small>`) + '</div>';
-    }).join('');
+    let rewardLine;
+    const chosen = (state.rewardChoices || {})[today()];
+    const rewards = Store.get('rewards') || [];
+    const opts = rewards.map(r => `${r.icon} ${r.name}`).join(' or ');
+    if (chosen === 'both') rewardLine = `🌟 PERFECT DAY! You won BOTH: ${opts}!`;
+    else if (chosen) {
+      const r = rewards.find(x => x.id === chosen);
+      rewardLine = `🎁 Today's reward: ${r ? r.icon + ' ' + r.name : chosen}!`;
+    } else if (doneToday) rewardLine = '🎁 Time to pick your reward!';
+    else rewardLine = `Finish your missions, then pick your reward: ${opts}!`;
 
     $('#app').innerHTML = `
       <header class="home-head">
@@ -103,13 +122,19 @@ const S = (() => {
       <section class="hero card">
         <h1>${doneToday ? 'Today’s mission: COMPLETE! 🎉' : 'Ready for today’s mission?'}</h1>
         <p class="mission-sub">${doneToday ? 'See you tomorrow, superstar!' : `${planMinutes()} minutes · ${blockCount()} missions · pick your own order`}</p>
-        <button id="startBtn" class="big-btn">${doneToday ? 'See my stars' : '▶ Start today’s missions!'}</button>
+        ${doneToday && bonusDone() ? '' : `<button id="startBtn" class="big-btn">${doneToday ? (parentUnlocked() ? '🎁 Bonus missions!' : 'See my stars') : '▶ Start today’s missions!'}</button>`}
         ${!doneToday ? '<button id="skipBtn" class="link-btn">Rough day — take a break today</button>' : ''}
+        <p class="reward-line">${rewardLine}</p>
       </section>
+      ${doneToday && parentUnlocked() && !bonusDone() ? `<div class="bonus-banner">🎁 Your grown-up unlocked BONUS missions from tomorrow — extra stars to win!</div>` : ''}
       <div class="exams">${exams}</div>
-      <section class="card"><h2>🎁 Rewards</h2><div class="shelf">${rewardShelf}</div></section>
       <a class="parent-link" href="parent.html">Parent corner</a>`;
-    $('#startBtn').onclick = () => { if (isDoneToday()) renderDoneScreen(false); else startDay(); };
+    $('#startBtn').onclick = () => {
+      if (isDoneToday()) {
+        if (parentUnlocked() && !bonusDone()) startBonus();
+        else renderDoneScreen(false);
+      } else startDay();
+    };
     const masc = document.getElementById('mascot');
     if (masc) masc.onclick = () => { App.speak(mascotSays()); masc.style.animation = 'none'; void masc.offsetWidth; masc.style.animation = ''; };
     if ($('#skipBtn')) $('#skipBtn').onclick = skipDay;
@@ -148,6 +173,7 @@ const S = (() => {
       <div class="block-grid">
         ${plan.blocks.map((b, i) => blockCard(b, i)).join('')}
       </div>
+      <button class="home-fab" title="Home">🏠</button>
       <button id="skipBtn" class="link-btn">Rough day — take a break today</button>`;
     plan.blocks.forEach((b, i) => {
       const el = document.getElementById('block-' + i);
@@ -250,7 +276,8 @@ const S = (() => {
           <div><h1>${App.esc(c.label)}</h1><p class="why">${App.esc(b.why)}</p></div>
         </div>
       </div>
-      <div id="stage"></div>`;
+      <div id="stage"></div>
+      <button class="home-fab" title="Home">🏠</button>`;
 
     const stage = $('#stage');
     if (learn) {
@@ -403,7 +430,7 @@ const S = (() => {
   function finishBlock(i, b, startedAt, timerId) {
     if (timerId) clearInterval(timerId);
     const isLast = progress.blocksDone.length >= blockCount();
-    if (isLast) return renderTeachback();
+    if (isLast) return mode === 'bonus' ? bonusComplete() : renderTeachback();
     const brk = BREAKS[Math.floor(Math.random() * BREAKS.length)];
     $('#app').innerHTML = `
       <div class="card break-card">
@@ -450,22 +477,84 @@ const S = (() => {
     state.streak = state.lastCompleteDate === yesterday ? state.streak + 1
       : state.lastCompleteDate === today() ? state.streak : 1;
     state.lastCompleteDate = today();
-    state.tvUnlockedFor = App.isoAdd(today(), 1);
     saveProgress(); saveState();
+    renderRewardChoice(earned);
+  }
+
+  /* Reward choice: she picks ONE (or both on a perfect day). */
+  function renderRewardChoice(earned) {
+    addClouds();
+    confetti();
+    const rewards = Store.get('rewards') || [];
+    const answers = Object.values(progress.answers || {});
+    const perfect = answers.length > 0 && !answers.includes(false);
+    $('#app').innerHTML = `
+      <div class="card pick-card">
+        <h1>Choose your reward! 🎁</h1>
+        <p class="sub dark">You finished today’s missions. Pick <b>one</b>${perfect ? ' — or take <b>BOTH</b>!' : ':'}</p>
+        <div class="pick-grid">
+          ${rewards.map(r => `<button class="pick" data-id="${r.id}"><span class="pick-icon">${r.icon}</span><span>${App.esc(r.name)}</span></button>`).join('')}
+        </div>
+        ${perfect ? `<button class="perfect-banner" id="pickBoth">🌟 ALL answers right on the first try — take BOTH! 🌟</button>`
+                  : '<p class="sub dark">Get every answer right on the first try for BOTH next time!</p>'}
+      </div>`;
+    document.querySelectorAll('.pick').forEach(btn => btn.onclick = () => chooseReward(btn.dataset.id, earned));
+    const both = document.getElementById('pickBoth');
+    if (both) both.onclick = () => chooseReward('both', earned);
+  }
+
+  function chooseReward(id, earned) {
+    state.rewardChoices[today()] = id;
+    if (id === 'tv' || id === 'both') state.tvUnlockedFor = App.isoAdd(today(), 1);
+    saveState();
     renderDoneScreen(false, earned);
+  }
+
+  /* Bonus missions (parent unlock): tomorrow's plan, today. */
+  function startBonus() {
+    mode = 'bonus';
+    const p = getPlanForDate(App.isoAdd(today(), 1));
+    plan = { blocks: App.shuffle(p.blocks), week: p.week };
+    progress = Store.get('progress-bonus/' + today()) ||
+      { startedAt: new Date().toISOString(), blocksDone: [], answers: {}, reflection: {}, completed: false, skipped: false };
+    saveProgress();
+    renderOrder(false);
+  }
+
+  function bonusComplete() {
+    progress.completed = true;
+    const right = progress.blocksDone.reduce((s, b) => s + (b.right || 0), 0);
+    const earned = 5 + right;
+    state.stars += earned;
+    saveProgress(); saveState();
+    confetti();
+    $('#app').innerHTML = `
+      <div class="celebrate">
+        <div class="celebrate-emoji">🌟</div>
+        <h1>BONUS complete!</h1>
+        <p class="sub">Extra missions done — <b>${earned} more stars</b>! You’re unstoppable!</p>
+        <p class="sub small">⭐ Star total: ${state.stars}</p>
+        <a class="parent-link" href="parent.html">Parent corner</a>
+      </div>`;
+    mode = 'main';
   }
 
   function renderDoneScreen(locked, earned) {
     addClouds();
     const total = (progress && progress.blocksDone ? progress.blocksDone.reduce((s, b) => s + (b.right || 0), 0) : 0);
     if (!locked) confetti();
+    const chosenId = (state.rewardChoices || {})[today()];
+    const rewards = Store.get('rewards') || [];
+    const chosenText = chosenId === 'both'
+      ? '🌟 ' + rewards.map(r => r.icon + ' ' + r.name).join(' + ')
+      : (rewards.find(r => r.id === chosenId) ? rewards.find(r => r.id === chosenId).icon + ' ' + rewards.find(r => r.id === chosenId).name : '');
     $('#app').innerHTML = locked ? `
       <div class="lock-screen">
         <div class="lock-emoji">🔒</div>
         <h1>All done for today!</h1>
         <p class="sub">You earned <b>${total + 10} stars</b> today. Amazing work!</p>
-        <p class="sub">📺 Tomorrow: TV time unlocked!</p>
-        <p class="sub small">Want to play more? Ask a grown-up to unlock it in the Parent corner.</p>
+        ${chosenText ? `<p class="tv-note">🎁 Reward: ${chosenText}</p>` : ''}
+        <p class="sub small">Want more missions? Ask a grown-up to unlock them in the Parent corner.</p>
         <a class="parent-link" href="parent.html">Parent corner</a>
       </div>` : `
       <div class="celebrate">
@@ -473,10 +562,12 @@ const S = (() => {
         <h1>Mission COMPLETE!</h1>
         <p class="sub">You studied a whole hour and earned <b>${earned} stars</b>! ⭐</p>
         <p class="sub">🔥 Streak: <b>${state.streak} day${state.streak === 1 ? '' : 's'}</b></p>
-        <p class="tv-note">📺 TV time unlocked for tomorrow!</p>
-        <p class="sub small">(This page is all done for today — see you tomorrow!)</p>
+        ${chosenText ? `<p class="tv-note">🎁 Reward: ${chosenText}</p>` : ''}
+        ${parentUnlocked() && !bonusDone() ? '<button class="big-btn orange" id="bonusGo">🎁 Bonus missions unlocked — go again?</button>' : '<p class="sub small">(This page is all done for today — see you tomorrow!)</p>'}
         <a class="parent-link" href="parent.html">Parent corner</a>
       </div>`;
+    const bg = document.getElementById('bonusGo');
+    if (bg) bg.onclick = startBonus;
   }
 
   function renderSkipped() {

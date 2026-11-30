@@ -187,6 +187,41 @@ body {
 .sub.small { font-size: 14px; opacity: .95; }
 .parent-link { display: block; text-align: center; margin: 24px 0; color: #fff; opacity: .85; font-size: 14px; font-weight: 700; }
 
+/* floating home button */
+.home-fab {
+  position: fixed; left: 14px; bottom: 14px; z-index: 40;
+  width: 58px; height: 58px; border-radius: 50%; border: 4px solid #fff;
+  background: var(--grape); font-size: 26px; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0,0,0,.2);
+}
+.home-fab:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+
+/* bonus + rewards */
+.bonus-banner {
+  background: #fff; border: 3px solid var(--coral); border-radius: 20px; text-align: center;
+  padding: 12px; font-weight: 800; color: #d2601a; margin: 10px 0; position: relative; z-index: 1;
+  animation: pop .4s;
+}
+.reward-line { color: #8d84b8; font-weight: 700; font-size: 15px; margin: 12px 0 0; }
+.sub.dark { color: #8d84b8; }
+.pick-card { text-align: center; }
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.pick {
+  font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: #f8f7ff; border: 4px solid var(--border); border-radius: 24px; padding: 22px 10px;
+  font-size: 19px; font-weight: 800; color: var(--ink); cursor: pointer;
+  box-shadow: 0 6px 0 rgba(124,92,240,.15); transition: transform .1s;
+}
+.pick:hover { transform: translateY(-4px) rotate(1deg); }
+.pick:active { transform: scale(.96); }
+.pick-icon { font-size: 52px; }
+.perfect-banner {
+  display: block; width: 100%; font-family: inherit; cursor: pointer;
+  background: #fff45d; border: 3px solid #f0c400; border-radius: 20px; padding: 14px;
+  font-size: 17px; font-weight: 800; color: #7a4b00; box-shadow: 0 5px 0 rgba(240,196,0,.4);
+  animation: pop .5s;
+}
+
 /* confetti */
 .confetti { position: fixed; top: -20px; z-index: 50; font-size: 22px; animation: fall linear forwards; pointer-events: none; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }

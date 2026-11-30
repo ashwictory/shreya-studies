@@ -7,8 +7,11 @@ const P = (() => {
   async function boot() {
     await Store.init();
     if (!Array.isArray(Store.get('rewards'))) Store.set('rewards', [
-      { id: 'tv', name: 'TV time', icon: '📺', starCost: 0, note: 'Unlocked by finishing the hour' }
+      { id: 'tv', name: 'TV time', icon: '📺', starCost: 0 },
+      { id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }
     ]);
+    const rw = Store.get('rewards');
+    if (!rw.some(r => r.id === 'dinner')) { rw.push({ id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }); Store.set('rewards', rw); }
     if (!Store.get('settings')) Store.set('settings', { dailyMinutes: 60, noSchool: [] });
     if (sessionStorage.getItem('parentAuth') === '1') return renderPortal();
     renderGate();
@@ -101,6 +104,14 @@ const P = (() => {
     if (p.reflection && (p.reflection.cool || p.reflection.tricky)) {
       lines.push(`She said she learned: "${p.reflection.cool || '—'}" and found tricky: "${p.reflection.tricky || '—'}".`);
     }
+    const rewards = Store.get('rewards') || [];
+    const state = Store.get('state') || {};
+    const chosenId = ((state.rewardChoices || {})[date]);
+    if (chosenId) {
+      const chosenText = chosenId === 'both' ? 'BOTH — perfect day! (' + rewards.map(r => r.name).join(' + ') + ')'
+        : (rewards.find(r => r.id === chosenId) || { name: chosenId }).name;
+      lines.push(`🎁 Reward earned: ${chosenText}.`);
+    } else if (p.completed) lines.push('🎁 She has not picked her reward yet (or quit before choosing).');
     return { mins, acc, lines };
   }
 
@@ -129,10 +140,15 @@ const P = (() => {
         ${all.length ? all.map(({ date, p }) => {
           const s = summarize(date, p);
           const subj = p.blocksDone.map(b => `<li>${CONTENT[b.content].icon} ${CONTENT[b.content].label}: ${b.right || 0}✓ ${b.wrong || 0}✗ — ${b.minutes} min</li>`).join('');
+          const bonus = Store.get('progress-bonus/' + date);
+          const bonusHtml = bonus && bonus.blocksDone && bonus.blocksDone.length
+            ? `<p class="sub">🎁 Bonus missions: ${bonus.completed ? 'completed' : 'partial'} — ${bonus.blocksDone.reduce((x, b) => x + (b.right || 0), 0)}✓ ${bonus.blocksDone.reduce((x, b) => x + (b.wrong || 0), 0)}✗ (${bonus.blocksDone.map(b => CONTENT[b.content].label).join(', ')})</p>`
+            : '';
           return `<details class="report"><summary>${App.prettyDate(date)} — ${p.completed ? '✅ completed' : p.skipped ? '💤 rest day' : '⏸ partial'} (${s.mins} min)</summary>
             <div class="report-body">
               <p class="what-learnt"><b>What she learnt:</b> ${s.lines.join(' ')}</p>
               <ul>${subj}</ul>
+              ${bonusHtml}
             </div></details>`;
         }).join('') : '<p class="sub">No sessions logged yet.</p>'}
       </section>`;
@@ -144,9 +160,21 @@ const P = (() => {
     const settings = Store.get('settings') || {};
     const rewards = Store.get('rewards') || [];
     const unlocked = state.parentUnlockDate === App.todayISO();
+    const todayProgress = Store.get('progress/' + App.todayISO());
+    const chosenId = ((state.rewardChoices || {})[App.todayISO()]);
+    const rewardStatus = chosenId === 'both' ? 'BOTH — perfect day! 🌟'
+      : chosenId ? (rewards.find(r => r.id === chosenId) || { name: chosenId }).name
+      : todayProgress && todayProgress.completed ? 'not picked yet'
+      : '— (she picks after finishing the hour)';
     $('#pmain').innerHTML = `
+      <section class="p-card"><h2>Today at a glance</h2>
+        <p class="sub">Status: ${todayProgress ? (todayProgress.completed ? '✅ finished the hour' : todayProgress.skipped ? '💤 rest day' : '⏸ in progress') : 'not started'} ·
+          Minutes: <b>${todayProgress ? todayProgress.blocksDone.reduce((s, b) => s + b.minutes, 0) : 0}</b> ·
+          Reward: <b>${rewardStatus}</b></p>
+        <p class="sub">${unlocked ? '🎁 Bonus missions (from tomorrow’s plan) are available to her.' : 'Unlocking lets her do bonus missions from tomorrow’s plan.'}</p>
+      </section>
       <section class="p-card"><h2>Student page lock</h2>
-        <p class="sub">${unlocked ? 'The student page is UNLOCKED for today.' : 'Locked (normal after she finishes her hour).'}</p>
+        <p class="sub">${unlocked ? 'The student page is UNLOCKED for today (bonus missions available).' : 'Locked (normal after she finishes her hour).'}</p>
         <button id="unlockBtn" class="btn">${unlocked ? 'Re-lock' : 'Unlock for today'}</button>
       </section>
       <section class="p-card"><h2>Settings</h2>
@@ -155,9 +183,9 @@ const P = (() => {
         <div id="noSchool">${(settings.noSchool || []).map(d => `<span class="chip">${App.prettyDate(d)} <button data-d="${d}" class="chip-x">×</button></span>`).join('') || '<span class="sub">none marked</span>'}</div>
         <input id="nsDate" type="date" /><button id="nsAdd" class="btn">Add</button>
       </section>
-      <section class="p-card"><h2>Rewards shelf</h2>
-        <p class="sub">She earns ⭐ for right answers (10 + correct per day). TV time unlocks automatically when she finishes the hour.</p>
-        <div id="rewardList">${rewards.map(r => `<div class="reward-row"><span>${r.icon} ${r.name} — ${r.starCost}⭐</span>${r.id !== 'tv' ? `<button data-id="${r.id}" class="chip-x reward-x">×</button>` : ''}</div>`).join('')}</div>
+      <section class="p-card"><h2>Rewards</h2>
+        <p class="sub">After finishing the hour she picks ONE reward (perfect day = she can take BOTH). TV time unlocks the next day; special dinner is yours to serve.</p>
+        <div id="rewardList">${rewards.map(r => `<div class="reward-row"><span>${r.icon} ${r.name}</span>${(r.id !== 'tv' && r.id !== 'dinner') ? `<button data-id="${r.id}" class="chip-x reward-x">×</button>` : ''}</div>`).join('')}</div>
         <input id="rwName" placeholder="Reward name (e.g. Ice cream)" />
         <input id="rwIcon" placeholder="Emoji" maxlength="4" />
         <input id="rwCost" type="number" placeholder="Star cost" min="0" />
