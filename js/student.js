@@ -286,13 +286,29 @@ const S = (() => {
         <div class="card learn-card">
           <h2>${App.esc(learn.title)}</h2>
           <div class="learn-body">${learn.html}</div>
-          <button class="big-btn read-btn" onclick="App.readLesson('.learn-body')">🔊 Read it to me</button>
+          <button class="big-btn read-btn" id="readBtn">🔊 Read it to me</button>
         </div>
         <button id="gotIt" class="big-btn">Got it! Let’s practice →</button>`;
       $('#gotIt').onclick = () => startActivity(i, b, activityId, startedAt, timerId);
+      $('#readBtn').onclick = () => playLearnAudio(b.learn);
     } else {
       startActivity(i, b, activityId, startedAt, timerId);
     }
+  }
+
+  /* Narration: pre-recorded audio if shipped, live TTS karaoke otherwise. Tap again to stop. */
+  let currentAudio = null;
+  function playLearnAudio(learnId) {
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; return; }
+    const a = new Audio('audio/' + learnId + '.m4a');
+    currentAudio = a;
+    const fallback = () => { if (currentAudio === a) currentAudio = null; App.readLesson('.learn-body'); };
+    a.onerror = fallback;
+    a.onended = () => { if (currentAudio === a) currentAudio = null; };
+    a.play().catch(fallback);
+  }
+  function stopAudio() {
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   }
 
   function fmt(mins) { return Math.max(0, Math.ceil(mins)).toString(); }
@@ -430,6 +446,7 @@ const S = (() => {
 
   function finishBlock(i, b, startedAt, timerId) {
     App.stop();
+    stopAudio();
     if (timerId) clearInterval(timerId);
     const isLast = progress.blocksDone.length >= blockCount();
     if (isLast) return mode === 'bonus' ? bonusComplete() : renderTeachback();

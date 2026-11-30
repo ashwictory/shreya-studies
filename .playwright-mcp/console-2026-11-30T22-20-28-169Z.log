@@ -47,3 +47,4 @@
     at eval (eval at evaluate (:370:30), <anonymous>:1:78)
     at UtilityScript.evaluate (<anonymous>:372:16)
     at UtilityScript.<anonymous> (<anonymous>:1:44)
+[  182267ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8712/favicon.ico:1
