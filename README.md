@@ -75,7 +75,17 @@ Exam countdowns and practice-test ramping adjust automatically from `EXAMS`.
 
 ## Notes
 
+- Lesson narration is **pre-recorded** (`audio/*.m4a`, macOS `say` with Samantha) and
+  plays instantly; devices fall back to live browser TTS with karaoke highlighting
+  if a file is missing. Regenerate audio after editing lessons:
+  ```
+  python3 tools/... # see below
+  node -e "..."      # rebuild tools/audio-manifest.json from js/content.js
+  say -v Samantha -r 175 -f /tmp/tts.txt -o /tmp/x.aiff && afconvert /tmp/x.aiff audio/<id>.m4a -f m4af -d aac -b 64000
+  ```
 - Parent password check is client-side (fine for a 3rd grader). When you later
   move to a small server (option 1), the password can be enforced server-side.
 - Timers scale 50× faster with `?debug=1` in the URL — handy for testing the
   full flow in under a minute.
+- Bump `?v=N` in index.html/parent.html when assets change so devices pick up
+  new files instead of stale cached ones.
