@@ -296,13 +296,18 @@ const S = (() => {
     }
   }
 
-  /* Narration: pre-recorded audio if shipped, live TTS karaoke otherwise. Tap again to stop. */
+  /* Narration: pre-recorded ElevenLabs audio; tap again to stop; live TTS karaoke as fallback. */
   let currentAudio = null;
   function playLearnAudio(learnId) {
     if (currentAudio) { currentAudio.pause(); currentAudio = null; return; }
-    const a = new Audio('audio/' + learnId + '.m4a');
+    const a = new Audio('audio/' + learnId + '.mp3');
     currentAudio = a;
-    const fallback = () => { if (currentAudio === a) currentAudio = null; App.readLesson('.learn-body'); };
+    let fell = false;
+    const fallback = () => {
+      if (fell || currentAudio !== a) return;
+      fell = true; currentAudio = null;
+      App.readLesson('.learn-body');
+    };
     a.onerror = fallback;
     a.onended = () => { if (currentAudio === a) currentAudio = null; };
     a.play().catch(fallback);
