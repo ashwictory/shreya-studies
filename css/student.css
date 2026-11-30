@@ -142,6 +142,9 @@ body {
 .learn-body ul { padding-left: 20px; }
 .learn-body li { margin: 8px 0; font-weight: 600; }
 .learn-body { font-weight: 600; }
+.learn-body .speaking, li.speaking, p.speaking {
+  background: #fff3b8; border-radius: 10px; box-shadow: 0 0 0 6px #fff3b8; transition: background .2s;
+}
 .read-btn { font-size: 19px; padding: 12px; background: linear-gradient(180deg, #6fc7ff, #4d9fff); box-shadow: 0 7px 0 #2f7ad6, 0 12px 22px rgba(0,0,0,.12); }
 .read-btn:active { box-shadow: 0 2px 0 #2f7ad6; }
 

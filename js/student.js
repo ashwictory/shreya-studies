@@ -255,6 +255,7 @@ const S = (() => {
   const SCALE = new URLSearchParams(location.search).has('debug') ? 1 / 50 : 1;
 
   function runBlock(i) {
+    App.stop();
     const b = plan.blocks[i];
     const c = CONTENT[b.content];
     const startedAt = Date.now();
@@ -285,7 +286,7 @@ const S = (() => {
         <div class="card learn-card">
           <h2>${App.esc(learn.title)}</h2>
           <div class="learn-body">${learn.html}</div>
-          <button class="big-btn read-btn" onclick="App.speak(document.querySelector('.learn-body').innerText)">🔊 Read it to me</button>
+          <button class="big-btn read-btn" onclick="App.readLesson('.learn-body')">🔊 Read it to me</button>
         </div>
         <button id="gotIt" class="big-btn">Got it! Let’s practice →</button>`;
       $('#gotIt').onclick = () => startActivity(i, b, activityId, startedAt, timerId);
@@ -428,6 +429,7 @@ const S = (() => {
   ];
 
   function finishBlock(i, b, startedAt, timerId) {
+    App.stop();
     if (timerId) clearInterval(timerId);
     const isLast = progress.blocksDone.length >= blockCount();
     if (isLast) return mode === 'bonus' ? bonusComplete() : renderTeachback();

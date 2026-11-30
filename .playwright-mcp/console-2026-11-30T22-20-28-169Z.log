@@ -1,0 +1,49 @@
+[     180ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8712/favicon.ico:1
+[    1592ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    2614ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    3636ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    4660ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    5683ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    6700ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    7715ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+[    8739ms] TypeError: App.stop is not a function
+    at runBlock (http://localhost:8712/js/student.js:258:9)
+    at el.onclick (http://localhost:8712/js/student.js:180:68)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
