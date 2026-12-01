@@ -60668,3 +60668,6 @@
     at startDay (http://localhost:8712/js/student.js?v=5:162:5)
     at $.onclick (http://localhost:8712/js/student.js?v=5:141:14)
     at tick (eval at evaluate (:370:30), <anonymous>:15:84)
+[43165874ms] [ERROR] WebSocket connection to 'wss://s-gke-usc1-nssi3-66.firebaseio.com/.ws?v=5&ls=qomERTnTUPmCdvEb2dDKYxUCmhGZ6KP4&p=1:68361450427:web:a4dc7fd8c830b9a8280a9e&ns=shreya-learning-app-default-rtdb' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED @ https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js:1
+[43382391ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://shreya-learning-app-default-rtdb.firebaseio.com/.lp?start=t&ser=19859890&cb=1&v=5&ls=qomERTnTUPmCdvEb2dDKYxUCmhGZ6KP4&p=1:68361450427:web:a4dc7fd8c830b9a8280a9e:1
+[43383324ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://s-gke-usc1-nssi3-66.firebaseio.com/.lp?dframe=t&id=2359647&pw=aBc8h5VRUe&ns=shreya-learning-app-default-rtdb:13

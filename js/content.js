@@ -33,11 +33,11 @@ const CONTENT = {
     },
     activities: {
       'frac-quiz-basics': { type: 'quiz', title: 'Fraction Basics', questions: [
-        { q: 'A pizza is cut into 4 equal slices. You eat 1 slice. What fraction did you eat?', choices: ['1/4', '1/3', '4/1', '3/4'], answer: 0, explain: '1 slice out of 4 equal slices = 1/4.' },
-        { q: 'In the fraction 3/8, what does the 8 (bottom number) tell you?', choices: ['How many pieces you have', 'How many equal pieces the whole is cut into', 'How old the pizza is', 'How many toppings'], answer: 1, explain: 'The denominator tells how many equal parts make the whole.' },
+        { q: 'A pizza is cut into 4 equal slices. You eat 1 slice. What fraction did you eat?', choices: ['1/4', '1/3', '1/2', '3/4'], answer: 0, explain: '1 slice out of 4 equal slices = 1/4.' },
+        { q: 'In the fraction 3/8, what does the 8 (bottom number) tell you?', choices: ['How many pieces you have', 'How many equal pieces the whole is cut into', 'How many pieces are left', 'How many people share it'], answer: 1, explain: 'The denominator tells how many equal parts make the whole.' },
         { q: '2 out of 5 equal parts are colored. What fraction is colored?', choices: ['5/2', '2/5', '1/5', '2/3'], answer: 1, explain: '2 colored parts out of 5 equal parts = 2/5.' },
-        { q: 'What is the numerator in 7/10?', choices: ['10', '7', '17', '70'], answer: 1, explain: 'The numerator is the top number: 7.' },
-        { q: 'You eat ALL 4 slices of a pizza cut into 4. What fraction did you eat?', choices: ['1/4', '4/1', '4/4 (one whole pizza!)', '3/4'], answer: 2, explain: '4 out of 4 parts = 1 whole.' },
+        { q: 'What is the numerator in 7/10?', choices: ['7', '10', '3', '1'], answer: 1, explain: 'The numerator is the top number: 7.' },
+        { q: 'You eat ALL 4 slices of a pizza cut into 4. What fraction did you eat?', choices: ['1/4', '4/4', '3/4', '1/3'], answer: 2, explain: '4 out of 4 parts = 1 whole.' },
         { q: 'Which of these is a proper fraction (less than 1 whole)?', choices: ['7/4', '9/2', '3/4', '6/3'], answer: 2, explain: 'In 3/4 the top is smaller than the bottom, so it is less than 1 whole.' },
         { q: 'A chocolate bar is cut into 8 equal pieces. You eat 3. What fraction is LEFT?', choices: ['3/8', '5/8', '8/3', '8/5'], answer: 1, explain: '8 pieces minus 3 eaten = 5 pieces left: 5/8.' },
         { q: 'A pizza is cut into 2 equal halves. What does the 2 tell you?', choices: ['How many pizzas', 'The whole is cut into 2 equal parts', 'How many you ate', 'Nothing'], answer: 1, explain: 'The denominator says the whole was cut into 2 equal parts.' },
@@ -48,7 +48,7 @@ const CONTENT = {
         { q: 'What is 7/4 as a mixed number?', choices: ['1 3/4', '7 1/4', '1 1/4', '2 3/4'], answer: 0, explain: '4/4 makes 1 whole, with 3/4 left over: 1 3/4.' },
         { q: 'What is 2 1/2 as an improper fraction?', choices: ['4/2', '5/2', '2/5', '3/2'], answer: 1, explain: '2 wholes = 4/2, plus 1/2 more = 5/2.' },
         { q: 'What is 11/3 as a mixed number?', choices: ['3 2/3', '2 3/3', '1 8/3', '3 1/3'], answer: 0, explain: '3/3+3/3+3/3 = 9/3 = 3 wholes, with 2/3 left: 3 2/3.' },
-        { q: 'What is 10/5?', choices: ['5', '2', '1/2', '10 1/5'], answer: 1, explain: 'Five 5ths make 1 whole, so ten 5ths make 2 wholes.' },
+        { q: 'What is 10/5?', choices: ['5', '2', '1/2', '2 1/5'], answer: 1, explain: 'Five 5ths make 1 whole, so ten 5ths make 2 wholes.' },
         { q: 'What is 1 2/3 as an improper fraction?', choices: ['2/3', '3/3', '5/3', '6/3'], answer: 2, explain: '1 whole = 3/3, plus 2/3 = 5/3.' },
         { q: 'Is 9/8 more or less than 1 whole?', choices: ['Less than 1', 'More than 1', 'Exactly 1', 'You cannot tell'], answer: 1, explain: '8/8 would be 1 whole, and 9/8 is one piece MORE.' },
         { q: 'What is 5/2 as a mixed number?', choices: ['2 1/2', '1 2/5', '5 1/2', '2 5/2'], answer: 0, explain: '4/2 = 2 wholes, with 1/2 left: 2 1/2.' },
@@ -108,7 +108,7 @@ const CONTENT = {
         { q: 'Two same-size squares pushed side by side make a…', choices: ['Triangle', 'Rectangle', 'Circle', 'Pentagon'], answer: 1, explain: 'Combining two squares makes a longer rectangle.' },
         { q: 'How many sides does a hexagon have?', choices: ['5', '6', '7', '8'], answer: 1, explain: 'HEX means six.' },
         { q: 'Cutting (subdividing) a square in half gives you two…', choices: ['Rectangles', 'Circles', 'Triangles only', 'Pentagons'], answer: 0, explain: 'Slice it straight down the middle: two rectangles!' },
-        { q: 'Which shape has all straight sides?', choices: ['Circle', 'Oval', 'Triangle', 'Egg'], answer: 2, explain: 'A triangle is a polygon — all straight sides.' }
+        { q: 'Which polygon has the MOST sides?', choices: ['Pentagon', 'Hexagon', 'Octagon', 'Triangle'], answer: 2, explain: 'Octagon = 8 sides; hexagon = 6; pentagon = 5; triangle = 3.' }
       ]}
     }
   },
@@ -153,7 +153,7 @@ const CONTENT = {
         { q: 'Which sea is at the north end of the Nile?', choices: ['Mediterranean Sea', 'Pacific Ocean', 'Lake Erie', 'Red Sea'], answer: 0, explain: 'The Nile flows north into the Mediterranean Sea.' },
         { q: 'Which way does the Nile flow?', choices: ['From north to south', 'From south to north', 'In circles', 'East to west'], answer: 1, explain: 'Trick question! The Nile flows SOUTH to NORTH.' },
         { q: 'What made farming possible in Egypt’s desert?', choices: ['The Nile’s yearly flood', 'Rain storms', 'Snow', 'Windmills'], answer: 0, explain: 'The flood left rich mud — farming magic in a desert!' },
-        { q: 'What did Egyptians use to travel and trade on the Nile?', choices: ['Boats', 'Camels only', 'Trains', 'Submarines'], answer: 0, explain: 'The Nile was Egypt’s highway — boats carried grain and goods.' },
+        { q: 'What did Egyptians use to travel and trade on the Nile?', choices: ['Boats', 'Camels only', 'Chariots on roads', 'Walking caravans'], answer: 0, explain: 'The Nile was Egypt’s highway — boats carried grain and goods.' },
         { q: 'How often did the Nile flood?', choices: ['Every week', 'Once a year', 'Every 10 years', 'Never'], answer: 1, explain: 'One big flood every year, like clockwork.' },
         { q: 'What color was the rich farm mud the flood left behind?', choices: ['Black (dark)', 'Pink', 'White', 'Blue'], answer: 0, explain: 'So dark and rich that Egyptians called their land "the black land".' }
       ]},
@@ -161,26 +161,26 @@ const CONTENT = {
         { q: 'Who ruled Ancient Egypt?', choices: ['A president', 'A pharaoh', 'A queen bee', 'A mayor'], answer: 1, explain: 'The pharaoh was the king — Egyptians saw him as a god-king.' },
         { q: 'What were pyramids used for?', choices: ['Houses', 'Granaries', 'Tombs for pharaohs', 'Schools'], answer: 2, explain: 'Pyramids were giant stone tombs for dead pharaohs.' },
         { q: 'Who were the people who could read and write?', choices: ['Farmers', 'Scribes', 'Camels', 'Fishermen'], answer: 1, explain: 'Scribes went to school to be the writers and record-keepers.' },
-        { q: 'What is a shaduf?', choices: ['A kind of boat', 'A tool for lifting water to the crops', 'A dance', 'A sandwich'], answer: 1, explain: 'A shaduf is a lever with a bucket for watering crops.' },
-        { q: 'What did farmers do right after the Nile flooded?', choices: ['Planted crops in the rich mud', 'Went sledding', 'Built boats', 'Slept all year'], answer: 0, explain: 'The wet, rich mud was perfect for planting wheat and barley.' },
-        { q: 'The Great Pyramid at Giza was built by…', choices: ['Robots', 'Thousands of Egyptian workers', 'One very strong man', 'Aliens'], answer: 1, explain: 'Thousands of workers used ramps, ropes, sleds and teamwork.' },
-        { q: 'What did scribes usually write ON?', choices: ['Papyrus', 'Sandpaper', 'Banana peels', 'Stone walls only'], answer: 0, explain: 'Papyrus — paper made from river reeds.' },
+        { q: 'What is a shaduf?', choices: ['A kind of boat', 'A tool for lifting water to the crops', 'A grain basket', 'A scribe\u2019s pen'], answer: 1, explain: 'A shaduf is a lever with a bucket for watering crops.' },
+        { q: 'What did farmers do right after the Nile flooded?', choices: ['Planted crops in the rich mud', 'Harvested the wheat', 'Sold the water', 'Tore down the dykes'], answer: 0, explain: 'The wet, rich mud was perfect for planting wheat and barley.' },
+        { q: 'The Great Pyramid at Giza was built by…', choices: ['Thousands of Egyptian workers', 'Workers dragged in from other lands', 'A small team of engineers', 'The pharaoh\u2019s family'], answer: 0, explain: 'Ramps, ropes, sleds and teamwork — mostly Egyptian farmers working in the flood season.' },
+        { q: 'What did scribes usually write ON?', choices: ['Papyrus', 'Clay tablets', 'Stone walls only', 'Cloth scrolls'], answer: 0, explain: 'Papyrus — paper made from river reeds.' },
         { q: 'In Egyptian society, who was at the BOTTOM of the pyramid?', choices: ['Pharaoh', 'Farmers', 'Scribes', 'Cats'], answer: 1, explain: 'Farmers fed everyone — the base of the social pyramid.' },
-        { q: 'What food did Egyptians make from their wheat?', choices: ['Bread', 'Sushi', 'Tacos', 'Pizza'], answer: 0, explain: 'Bread was the most important food in Ancient Egypt.' },
-        { q: 'What statue with a lion’s body stands near the Great Pyramid?', choices: ['The Sphinx', 'The Lion King', 'A griffin', 'A dragon'], answer: 0, explain: 'The Sphinx — a lion with a pharaoh’s head!' }
+        { q: 'What food did Egyptians make from their wheat?', choices: ['Bread', 'Cheese', 'Olives', 'Fish stew'], answer: 0, explain: 'Bread was the most important food in Ancient Egypt.' },
+        { q: 'What statue with a lion’s body stands near the Great Pyramid?', choices: ['The Sphinx', 'The Great Lion of Cairo', 'A mummy statue', 'The Obelisk'], answer: 0, explain: 'The Sphinx — a lion with a pharaoh’s head!' }
       ]},
       'egypt-match': { type: 'match', title: 'Egypt Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
         ['Hieroglyphics', 'Picture writing'], ['Papyrus', 'Paper from a reed'], ['Pharaoh', 'King of Egypt'], ['Shaduf', 'Water-lifting tool'], ['Scribe', 'Schooled writer'], ['Pyramid', 'Stone tomb'], ['Nile', 'Longest river'], ['Mummy', 'Wrapped for the afterlife'], ['Sphinx', 'Lion statue with a human head']
       ]},
       'egypt-practice-test': { type: 'quiz', title: '🏺 Egypt Practice Test', practice: true, questions: [
-        { q: 'Papyrus was used to make…', choices: ['Paper', 'Pizza', 'Pillows', 'Paint'], answer: 0, explain: 'Papyrus reeds were pressed into an early paper.' },
-        { q: 'Egyptian picture-writing is called…', choices: ['Hieroglyphics', 'Alphabet soup', 'Calligraphy', 'Emoji'], answer: 0, explain: 'Hieroglyphics — writing with picture symbols.' },
+        { q: 'Papyrus was used to make…', choices: ['Paper', 'Bricks', 'Jewelry', 'Boats'], answer: 0, explain: 'Papyrus reeds were pressed into an early paper.' },
+        { q: 'Egyptian picture-writing is called…', choices: ['Hieroglyphics', 'Cuneiform', 'Calligraphy', 'The alphabet'], answer: 0, explain: 'Hieroglyphics — writing with picture symbols. (Cuneiform was Mesopotamia!)' },
         { q: 'The Egyptian calendar had how many days?', choices: ['300', '362', '365', '400'], answer: 2, explain: '12 months of 30 days, plus 5 extra feast days = 365!' },
-        { q: 'Why did Egyptians make mummies?', choices: ['For scary stories', 'To preserve the body for the afterlife', 'To win contests', 'For dinner'], answer: 1, explain: 'They believed the body needed to be preserved for the afterlife.' },
+        { q: 'Why did Egyptians make mummies?', choices: ['To preserve the body for the afterlife', 'To show how rich they were', 'So the body could travel easily', 'To scare away grave robbers'], answer: 0, explain: 'They believed the body needed to be preserved for the afterlife.' },
         { q: 'Which crop did Egyptian farmers grow?', choices: ['Wheat and barley', 'Pineapples', 'Coffee', 'Cocoa beans'], answer: 0, explain: 'Wheat and barley grew well in the rich flood mud — bread was a staple food.' },
         { q: 'Egyptians called their rich, dark farm soil the "black land." Where did it come from?', choices: ['The desert', 'The Nile flood mud', 'Volcanoes', 'Rainbows'], answer: 1, explain: 'The yearly flood laid down dark, rich mud.' },
         { q: 'The most powerful person in Egypt was the…', choices: ['Farmer', 'Scribe', 'Pharaoh', 'Camel'], answer: 2, explain: 'The pharaoh ruled everything and everyone.' },
-        { q: 'A shaduf helped farmers…', choices: ['Lift water to their crops', 'Write letters', 'Catch fish', 'Build pyramids'], answer: 0, explain: 'It is a lever with a bucket for moving river water.' },
+        { q: 'A shaduf helped farmers…', choices: ['Lift water to their crops', 'Grind wheat into flour', 'Carve stone blocks', 'Weave papyrus baskets'], answer: 0, explain: 'It is a lever with a bucket for moving river water.' },
         { q: 'The Great Pyramid is located at…', choices: ['Giza', 'Paris', 'Rome', 'Athens'], answer: 0, explain: 'The Great Pyramid stands at Giza, near Cairo.' },
         { q: 'Egypt is in the ____ of Africa.', choices: ['Northeast corner', 'Middle', 'Southern tip', 'It is not in Africa'], answer: 0, explain: 'Ancient Egypt sat in northeast Africa on the Nile.' }
       ]}
@@ -203,12 +203,12 @@ const CONTENT = {
       'ada-quiz': { type: 'quiz', title: 'Adaptation Safari', questions: [
         { q: 'A snowshoe rabbit\'s white winter coat helps it blend into snow. This is called…', choices: ['Camouflage', 'Migration', 'Hibernation', 'Vacation'], answer: 0, explain: 'Camouflage means blending in with your surroundings.' },
         { q: 'Geese flying south for the winter is called…', choices: ['Hibernation', 'Migration', 'Camouflage', 'Adaptation'], answer: 1, explain: 'Migration is traveling to a warmer place for a season.' },
-        { q: 'A bear sleeping deeply all winter is…', choices: ['Migrating', 'Hibernating', 'Camouflaging', 'Camping'], answer: 1, explain: 'Hibernation is a long, deep sleep to save energy in winter.' },
+        { q: 'A bear sleeping deeply all winter is…', choices: ['Migrating', 'Hibernating', 'Camouflaging', 'Swept by the wind'], answer: 1, explain: 'Hibernation is a long, deep sleep to save energy in winter.' },
         { q: 'Which is a PHYSICAL adaptation?', choices: ['Building a nest', 'Thick fur', 'Moving to a warmer place', 'Singing at dawn'], answer: 1, explain: 'Thick fur is a body feature — physical. The others are behaviors.' },
-        { q: 'Fossils teach us about…', choices: ['What lived long ago', 'Next year\'s weather', 'Homework', 'Pizza toppings'], answer: 0, explain: 'Fossils are clues about plants and animals from long ago.' },
+        { q: 'Fossils teach us about…', choices: ['What lived long ago', 'Next year\'s weather', 'Which animals can fly today', 'What the sun is made of'], answer: 0, explain: 'Fossils are clues about plants and animals from long ago.' },
         { q: 'A chameleon changing color to hide is an example of…', choices: ['Camouflage', 'Migration', 'Hibernation', 'Singing'], answer: 0, explain: 'Changing to blend in = camouflage.' },
         { q: 'Why do arctic animals like polar bears have thick fur?', choices: ['To stay warm', 'To look pretty', 'To swim faster', 'To store snacks'], answer: 0, explain: 'Thick fur is a physical adaptation for the cold.' },
-        { q: 'An owl’s amazing night vision helps it…', choices: ['Hunt at night', 'Sleep all day', 'Swim', 'Read'], answer: 0, explain: 'A body feature that helps it survive — an adaptation!' }
+        { q: 'An owl’s amazing night vision helps it…', choices: ['Hunt at night', 'See in color', 'Fly silently', 'Stay warm'], answer: 0, explain: 'A body feature that helps it survive — an adaptation!' }
       ]},
       'ada-match': { type: 'match', title: 'Physical or Behavioral?', instructions: 'Tap an adaptation, then tap its type!', pairs: [
         ['Thick fur', 'Physical'], ['Migration', 'Behavioral'], ['Camouflage coloring', 'Physical'], ['Hibernation', 'Behavioral'], ['Building a nest', 'Behavioral'], ['Long sticky tongue', 'Physical']
@@ -268,10 +268,10 @@ const CONTENT = {
       ]},
       'ela-tense-quiz': { type: 'quiz', title: 'Verb Tense Time Machine', questions: [
         { q: 'What is the past tense of "run"?', choices: ['runned', 'ran', 'running', 'will run'], answer: 1, explain: 'Irregular verb: run → ran.' },
-        { q: '"Tomorrow I ___ my grandma." Which fits?', choices: ['will visit', 'visited', 'visit yesterday', 'am visiting tomorrow-ago'], answer: 0, explain: '"Tomorrow" needs future tense: will visit.' },
+        { q: '"Tomorrow I ___ my grandma." Which fits?', choices: ['will visit', 'visited', 'am visiting', 'visit'], answer: 0, explain: '"Tomorrow" needs future tense: will visit.' },
         { q: 'Which sentence is in the PAST tense?', choices: ['She sings.', 'She sang.', 'She will sing.', 'She is singing.'], answer: 1, explain: '"Sang" already happened — past tense.' },
         { q: 'What is the past tense of "fly"?', choices: ['flied', 'flew', 'flying', 'will fly'], answer: 1, explain: 'Irregular: fly → flew.' },
-        { q: 'To make "play" future tense, you add…', choices: ['"will" before it', '"-ed" after it', '"yesterday"', 'nothing'], answer: 0, explain: 'Will + verb = future: will play.' },
+        { q: 'To make "play" future tense, you add…', choices: ['"will" before it', '"-ed" after it', '"ing" after it', '"did" before it'], answer: 0, explain: 'Will + verb = future: will play.' },
         { q: 'What is the past tense of "eat"?', choices: ['eated', 'ate', 'eating', 'will eat'], answer: 1, explain: 'Irregular: eat → ate.' },
         { q: 'What is the past tense of "go"?', choices: ['goed', 'gone', 'went', 'going'], answer: 2, explain: 'Irregular: go → went.' },
         { q: '"Tomorrow we will review." Which tense is that?', choices: ['Past', 'Present', 'Future'], answer: 2, explain: '"Will review" happens in the future.' }
