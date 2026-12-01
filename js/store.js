@@ -81,7 +81,9 @@ const Store = (() => {
     if (value === undefined) delete n.parent[n.key];
     else n.parent[n.key] = value;
     saveLocal();
-    if (fb) fb.ref('shreya').set(cache).catch(() => {});
+    // Write only the changed path — a whole-tree set lets two open pages
+    // clobber each other's fresh data with stale copies.
+    if (fb) fb.ref('shreya/' + path).set(value === undefined ? null : value).catch(() => {});
   }
 
   function update(path, obj) {

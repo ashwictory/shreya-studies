@@ -6,6 +6,7 @@ const S = (() => {
 
   let settings, state, plan, progress;
   let mode = 'main'; // 'main' = today's hour, 'bonus' = extra missions from tomorrow's plan
+  let blockUsed = []; // activity ids used in the current block (for bonus-round padding)
 
   async function boot() {
     await Store.init();
@@ -15,6 +16,10 @@ const S = (() => {
     if (!state.stars) { state = { stars: 0, streak: 0, lastCompleteDate: null, tvUnlockedFor: null, parentUnlockDate: null, retryQueue: {}, rewardChoices: {} }; Store.set('state', state); }
     if (!state.retryQueue) state.retryQueue = {};
     if (!state.rewardChoices) state.rewardChoices = {};
+    // sanitize keys written with the old '#' separator (illegal in Firebase)
+    for (const k of Object.keys(state.retryQueue)) {
+      if (k.includes('#')) { state.retryQueue[k.replace(/#/g, '~')] = state.retryQueue[k]; delete state.retryQueue[k]; }
+    }
     const rewards = Store.get('rewards');
     if (!Array.isArray(rewards)) Store.set('rewards', [
       { id: 'tv', name: 'TV time', icon: '📺', starCost: 0 },
@@ -80,6 +85,7 @@ const S = (() => {
   /* ---------------- HOME ---------------- */
   function render() {
     progress = Store.get('progress/' + today());
+    if (progress && !progress.blocksDone) { progress.blocksDone = []; progress.answers = progress.answers || {}; progress.reflection = progress.reflection || {}; saveProgress(); }
     if (isDoneToday() && !parentUnlocked()) return renderDoneScreen(true);
     if (skippedToday() && !parentUnlocked()) return renderSkipped();
     if (mode === 'main' && progress && progress.blocksDone && progress.blocksDone.length > 0 && !isDoneToday()) return renderOrder(true);
@@ -196,7 +202,7 @@ const S = (() => {
   }
 
   function doneMinutes() {
-    return progress.blocksDone.reduce((s, d) => s + d.minutes, 0);
+    return progress.elapsedMinutes || 0;
   }
 
   /* Catch-up card: up to 3 questions she missed on earlier days come back. */
@@ -216,7 +222,7 @@ const S = (() => {
     let idx = 0, right = 0;
     const draw = () => {
       if (idx >= ids.length) {
-        ids.forEach(id => { if (progress.answers['catchup#' + id]) delete queue[id]; });
+        ids.forEach(id => { if (progress.answers['catchup~' + id]) delete queue[id]; });
         saveState();
         progress.blocksDone.push({ blockIndex: -1, content: 'fractions', activityId: 'catchup', minutes: 0, right, wrong: ids.length - right });
         saveProgress();
@@ -240,7 +246,7 @@ const S = (() => {
         $('#feedback').innerHTML = ok
           ? `<div class="fb good">✅ You beat it! ${App.esc(q.explain)}</div>`
           : `<div class="fb oops">🙈 The answer is <b>${App.esc(q.choices[q.answer])}</b>. ${App.esc(q.explain)}</div>`;
-        progress.answers['catchup#' + id] = ok; saveProgress();
+        progress.answers['catchup~' + id] = ok; saveProgress();
         const nxt = document.createElement('button');
         nxt.className = 'big-btn'; nxt.textContent = 'Next →';
         nxt.onclick = () => { idx++; draw(); };
@@ -270,6 +276,7 @@ const S = (() => {
 
     const learn = b.learn ? c.learn[b.learn] : null;
     const activityId = b.activities[0];
+    blockUsed = [activityId];
     $('#app').innerHTML = `
       <div class="runner-head">
         <div class="ring"><span id="ring-time">${fmt(b.minutes)}</span><small>min left</small></div>
@@ -342,7 +349,7 @@ const S = (() => {
     function draw() {
       if (idx >= questions.length) {
         saveBlockResult(i, b, activityId, startedAt, { right, wrong });
-        return finishBlock(i, b, startedAt, timerId);
+        return finishWithPadding(i, b, startedAt, timerId);
       }
       const q = questions[idx];
       const choices = App.shuffle(q.choices.map((c, ci) => ({ c, ci })));
@@ -371,11 +378,11 @@ const S = (() => {
           fb.innerHTML = `<div class="fb oops">🙈 Not quite — the answer is <b>${App.esc(q.choices[q.answer])}</b>. ${App.esc(q.explain)}</div>`;
           App.speak('Not quite. The answer is ' + q.choices[q.answer] + '. ' + q.explain);
           if (act.practice !== true) {
-            state.retryQueue[activityId + '#' + q.qi] = { subject: b.content, q: q.q, choices: q.choices, answer: q.answer, explain: q.explain, added: today() };
+            state.retryQueue[activityId + '~' + q.qi] = { subject: b.content, q: q.q, choices: q.choices, answer: q.answer, explain: q.explain, added: today() };
             saveState();
           }
         }
-        progress.answers[activityId + '#' + q.qi] = ok; saveProgress();
+        progress.answers[activityId + '~' + q.qi] = ok; saveProgress();
         const nxt = document.createElement('button');
         nxt.className = 'big-btn'; nxt.textContent = idx + 1 < questions.length ? 'Next question →' : 'Finish mission 🎉';
         nxt.onclick = () => { idx++; draw(); };
@@ -426,7 +433,7 @@ const S = (() => {
           $('#match-fb').textContent = `${solved} / ${act.pairs.length} matched! 🎉`;
           if (solved === act.pairs.length) {
             saveBlockResult(i, b, activityId, startedAt, { right: act.pairs.length, wrong: Math.max(0, tries - act.pairs.length) });
-            setTimeout(() => finishBlock(i, b, startedAt, timerId), 700);
+            setTimeout(() => finishWithPadding(i, b, startedAt, timerId), 700);
           }
         } else {
           $('#match-fb').textContent = 'Hmm, not a pair — try again! 🤔';
@@ -437,9 +444,30 @@ const S = (() => {
   }
 
   function saveBlockResult(i, b, activityId, startedAt, score) {
-    const mins = Math.max(1, Math.round((Date.now() - startedAt) / 60000 / SCALE));
-    progress.blocksDone.push({ blockIndex: i, content: b.content, activityId, minutes: Math.min(mins, b.minutes), right: score.right, wrong: score.wrong });
+    progress.blocksDone.push({ blockIndex: i, content: b.content, activityId, right: score.right, wrong: score.wrong });
+    if (!progress.blocksCompleted) progress.blocksCompleted = [];
+    if (!progress.blocksCompleted.includes(i)) progress.blocksCompleted.push(i);
+    progress.elapsedMinutes = Math.round((Date.now() - new Date(progress.startedAt).getTime()) / 60000 / SCALE);
     saveProgress();
+  }
+
+  /* If she finishes a block's activities early, add a bonus round from the
+     same subject until the block's time is well used. */
+  function finishWithPadding(i, b, startedAt, timerId) {
+    const remaining = b.minutes * 60000 * SCALE - (Date.now() - startedAt);
+    const pool = Object.keys(CONTENT[b.content].activities)
+      .filter(a => !blockUsed.includes(a) && !CONTENT[b.content].activities[a].practice);
+    if (remaining > 180000 * SCALE && pool.length) {
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      blockUsed.push(next);
+      const t = document.createElement('div');
+      t.className = 'time-toast';
+      t.textContent = '⚡ Bonus round — you’re on fire!';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2500);
+      return startActivity(i, b, next, startedAt, timerId);
+    }
+    finishBlock(i, b, startedAt, timerId);
   }
 
   /* ---------------- BRAIN BREAK / NEXT ---------------- */
@@ -455,7 +483,8 @@ const S = (() => {
     App.stop();
     stopAudio();
     if (timerId) clearInterval(timerId);
-    const isLast = progress.blocksDone.length >= blockCount();
+    const completedBlocks = progress.blocksCompleted || progress.blocksDone.map(d => d.blockIndex);
+    const isLast = new Set(completedBlocks).size >= blockCount();
     if (isLast) return mode === 'bonus' ? bonusComplete() : renderTeachback();
     const brk = BREAKS[Math.floor(Math.random() * BREAKS.length)];
     $('#app').innerHTML = `

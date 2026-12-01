@@ -82,7 +82,7 @@ const P = (() => {
 
   /* ---------------- DAILY REPORTS ---------------- */
   function summarize(date, p) {
-    const mins = p.blocksDone.reduce((s, b) => s + b.minutes, 0);
+    const mins = p.elapsedMinutes || p.blocksDone.reduce((s, b) => s + (b.minutes || 0), 0);
     const right = p.blocksDone.reduce((s, b) => s + (b.right || 0), 0);
     const wrong = p.blocksDone.reduce((s, b) => s + (b.wrong || 0), 0);
     const total = right + wrong;
@@ -139,7 +139,7 @@ const P = (() => {
       <section class="p-card"><h2>Daily reports</h2>
         ${all.length ? all.map(({ date, p }) => {
           const s = summarize(date, p);
-          const subj = p.blocksDone.map(b => `<li>${CONTENT[b.content].icon} ${CONTENT[b.content].label}: ${b.right || 0}✓ ${b.wrong || 0}✗ — ${b.minutes} min</li>`).join('');
+          const subj = p.blocksDone.map(b => `<li>${CONTENT[b.content].icon} ${CONTENT[b.content].label}: ${b.right || 0}✓ ${b.wrong || 0}✗</li>`).join('');
           const bonus = Store.get('progress-bonus/' + date);
           const bonusHtml = bonus && bonus.blocksDone && bonus.blocksDone.length
             ? `<p class="sub">🎁 Bonus missions: ${bonus.completed ? 'completed' : 'partial'} — ${bonus.blocksDone.reduce((x, b) => x + (b.right || 0), 0)}✓ ${bonus.blocksDone.reduce((x, b) => x + (b.wrong || 0), 0)}✗ (${bonus.blocksDone.map(b => CONTENT[b.content].label).join(', ')})</p>`
@@ -169,7 +169,7 @@ const P = (() => {
     $('#pmain').innerHTML = `
       <section class="p-card"><h2>Today at a glance</h2>
         <p class="sub">Status: ${todayProgress ? (todayProgress.completed ? '✅ finished the hour' : todayProgress.skipped ? '💤 rest day' : '⏸ in progress') : 'not started'} ·
-          Minutes: <b>${todayProgress ? todayProgress.blocksDone.reduce((s, b) => s + b.minutes, 0) : 0}</b> ·
+          Minutes: <b>${todayProgress ? (todayProgress.elapsedMinutes || 0) : 0}</b> ·
           Reward: <b>${rewardStatus}</b></p>
         <p class="sub">${unlocked ? '🎁 Bonus missions (from tomorrow’s plan) are available to her.' : 'Unlocking lets her do bonus missions from tomorrow’s plan.'}</p>
       </section>
