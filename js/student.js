@@ -348,11 +348,13 @@ const S = (() => {
       const choices = App.shuffle(q.choices.map((c, ci) => ({ c, ci })));
       stage.innerHTML = `
         <div class="card quiz-card">
-          <div class="quiz-count">${idx + 1} / ${questions.length}</div>
+          <div class="quiz-count">${idx + 1} / ${questions.length} <button class="listen-btn" id="listenBtn" title="Read the question to me">🔊 Listen</button></div>
           <h2>${App.esc(q.q)}</h2>
           <div class="choices">${choices.map(ch => `<button class="choice" data-ci="${ch.ci}">${App.esc(ch.c)}</button>`).join('')}</div>
           <div id="feedback"></div>
         </div>`;
+      $('#listenBtn').onclick = () =>
+        App.speak(q.q + '. Your choices: ' + choices.map(ch => ch.c).join('. '));
       stage.querySelectorAll('.choice').forEach(btn => btn.onclick = () => {
         if (btn.disabled) return;
         stage.querySelectorAll('.choice').forEach(x => x.disabled = true);

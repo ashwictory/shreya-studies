@@ -149,6 +149,11 @@ body {
 .read-btn:active { box-shadow: 0 2px 0 #2f7ad6; }
 
 .quiz-count { color: var(--grape); font-weight: 800; }
+.listen-btn {
+  float: right; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  background: #f8f7ff; color: var(--grape); border: 2px solid var(--border);
+  border-radius: 999px; padding: 4px 12px;
+}
 .quiz-card h2 { margin: 8px 0 14px; }
 .choices { display: grid; gap: 12px; }
 .choice {
