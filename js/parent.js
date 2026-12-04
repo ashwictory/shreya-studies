@@ -88,7 +88,8 @@ const P = (() => {
     const total = right + wrong;
     const acc = total ? Math.round(100 * right / total) : null;
     const lines = [];
-    if (p.completed) lines.push(`Completed the full hour — ${mins} min across ${p.blocksDone.length} blocks.`);
+    const missions = (p.blocksCompleted || p.blocksDone.map(d => d.blockIndex)).filter((v, i, a) => a.indexOf(v) === i).length;
+    if (p.completed) lines.push(`Finished all ${missions} missions in ${mins} min.`);
     else if (p.skipped) lines.push('Took a rest day (streak preserved).');
     else lines.push(`Partial session: ${mins} min, ${p.blocksDone.length} block(s) before stopping.`);
     if (acc !== null) lines.push(`Quiz accuracy ${acc}% (${right} right / ${wrong} wrong).`);
@@ -139,7 +140,16 @@ const P = (() => {
       <section class="p-card"><h2>Daily reports</h2>
         ${all.length ? all.map(({ date, p }) => {
           const s = summarize(date, p);
-          const subj = p.blocksDone.map(b => `<li>${CONTENT[b.content].icon} ${CONTENT[b.content].label}: ${b.right || 0}✓ ${b.wrong || 0}✗</li>`).join('');
+          const bySubj = {};
+          p.blocksDone.forEach(b => {
+            bySubj[b.content] = bySubj[b.content] || { r: 0, w: 0, rounds: 0 };
+            bySubj[b.content].r += b.right || 0; bySubj[b.content].w += b.wrong || 0; bySubj[b.content].rounds++;
+          });
+          const subj = Object.entries(bySubj).sort((a, b) => (b[1].r + b[1].w) - (a[1].r + a[1].w)).map(([k, v]) => {
+            const t = v.r + v.w;
+            const pct = t ? Math.round(100 * v.r / t) : null;
+            return `<li>${CONTENT[k] ? CONTENT[k].icon + ' ' + CONTENT[k].label : k}: <b>${v.r}✓ ${v.w}✗</b>${pct !== null ? ` (${pct}%)` : ''} — ${v.rounds} round${v.rounds > 1 ? 's' : ''}</li>`;
+          }).join('');
           const bonus = Store.get('progress-bonus/' + date);
           const bonusHtml = bonus && bonus.blocksDone && bonus.blocksDone.length
             ? `<p class="sub">🎁 Bonus missions: ${bonus.completed ? 'completed' : 'partial'} — ${bonus.blocksDone.reduce((x, b) => x + (b.right || 0), 0)}✓ ${bonus.blocksDone.reduce((x, b) => x + (b.wrong || 0), 0)}✗ (${bonus.blocksDone.map(b => CONTENT[b.content].label).join(', ')})</p>`
