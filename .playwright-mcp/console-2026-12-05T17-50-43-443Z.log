@@ -1,0 +1,5 @@
+[     562ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8712/favicon.ico:1
+[  106807ms] TypeError: Cannot read properties of undefined (reading 'blocks')
+    at renderOrder (http://localhost:8712/js/student.js?v=5:187:16)
+    at render (http://localhost:8712/js/student.js?v=5:101:120)
+    at HTMLDocument.boot (http://localhost:8712/js/student.js?v=5:39:5)

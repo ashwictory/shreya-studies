@@ -23,15 +23,19 @@ const S = (() => {
     const rewards = Store.get('rewards');
     if (!Array.isArray(rewards)) Store.set('rewards', [
       { id: 'tv', name: 'TV time', icon: '📺', starCost: 0 },
-      { id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }
+      { id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 },
+      { id: 'restaurant', name: 'Restaurant dinner', icon: '🍴', starCost: 0, perfectOnly: true }
     ]);
-    else if (!rewards.some(r => r.id === 'dinner')) { rewards.push({ id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }); Store.set('rewards', rewards); }
+    else if (!rewards.some(r => r.id === 'restaurant')) { rewards.push({ id: 'restaurant', name: 'Restaurant dinner', icon: '🍴', starCost: 0, perfectOnly: true }); Store.set('rewards', rewards); }
     // persistent home button (so she's never stuck on a screen)
     document.addEventListener('click', e => {
       if (e.target.closest('.home-fab')) {
         if (confirm('Go home? Finished missions are saved.')) { mode = 'main'; renderHome(); }
       }
     });
+    if (new URLSearchParams(location.search).has('debug')) {
+      window.__test = { renderRewardChoice: () => renderRewardChoice(1), Store, stateRef: () => state };
+    }
     render();
   }
 
@@ -39,6 +43,12 @@ const S = (() => {
     Store.set((mode === 'bonus' ? 'progress-bonus/' : 'progress/') + today(), progress);
   }
   function saveState() { Store.set('state', state); }
+
+  function chosenNames(chosen) {
+    const rewards = Store.get('rewards') || [];
+    const ids = Array.isArray(chosen) ? chosen : (chosen === 'both' ? rewards.filter(r => !r.perfectOnly).map(r => r.id) : [chosen]);
+    return ids.map(id => { const r = rewards.find(x => x.id === id); return r ? r.icon + ' ' + r.name : id; }).join(' + ');
+  }
 
   function isNoSchool() { return (settings.noSchool || []).includes(today()); }
   function isDoneToday() { return mode === 'main' && progress && progress.completed; }
@@ -108,11 +118,8 @@ const S = (() => {
     const chosen = (state.rewardChoices || {})[today()];
     const rewards = Store.get('rewards') || [];
     const opts = rewards.map(r => `${r.icon} ${r.name}`).join(' or ');
-    if (chosen === 'both') rewardLine = `🌟 PERFECT DAY! You won BOTH: ${opts}!`;
-    else if (chosen) {
-      const r = rewards.find(x => x.id === chosen);
-      rewardLine = `🎁 Today's reward: ${r ? r.icon + ' ' + r.name : chosen}!`;
-    } else if (doneToday) rewardLine = '🎁 Time to pick your reward!';
+    if (chosen) rewardLine = `🎁 Today's reward: ${chosenNames(chosen)}!`;
+    else if (doneToday) rewardLine = '🎁 Time to pick your reward!';
     else rewardLine = `Finish your missions, then pick your reward: ${opts}!`;
 
     $('#app').innerHTML = `
@@ -543,24 +550,24 @@ const S = (() => {
     const rewards = Store.get('rewards') || [];
     const answers = Object.values(progress.answers || {});
     const perfect = answers.length > 0 && !answers.includes(false);
+    const shown = rewards.filter(r => !r.perfectOnly);
     $('#app').innerHTML = `
       <div class="card pick-card">
         <h1>Choose your reward! 🎁</h1>
-        <p class="sub dark">You finished today’s missions. Pick <b>one</b>${perfect ? ' — or take <b>BOTH</b>!' : ':'}</p>
+        <p class="sub dark">You finished today’s missions — pick <b>one</b>:</p>
         <div class="pick-grid">
-          ${rewards.map(r => `<button class="pick" data-id="${r.id}"><span class="pick-icon">${r.icon}</span><span>${App.esc(r.name)}</span></button>`).join('')}
+          ${shown.map(r => `<button class="pick" data-id="${r.id}"><span class="pick-icon">${r.icon}</span><span>${App.esc(r.name)}</span></button>`).join('')}
         </div>
-        ${perfect ? `<button class="perfect-banner" id="pickBoth">🌟 ALL answers right on the first try — take BOTH! 🌟</button>`
-                  : '<p class="sub dark">Get every answer right on the first try for BOTH next time!</p>'}
+        ${perfect ? '<button class="perfect-banner" id="perfectNote">🌟 PERFECT DAY — every answer right on the first try! Restaurant dinner 🍴 is unlocked too!</button>'
+                  : '<p class="sub dark">Get every answer right on the first try to unlock 🍴 Restaurant dinner too!</p>'}
       </div>`;
-    document.querySelectorAll('.pick').forEach(btn => btn.onclick = () => chooseReward(btn.dataset.id, earned));
-    const both = document.getElementById('pickBoth');
-    if (both) both.onclick = () => chooseReward('both', earned);
+    document.querySelectorAll('.pick').forEach(btn => btn.onclick = () =>
+      chooseReward(perfect ? [btn.dataset.id, 'restaurant'] : [btn.dataset.id], earned));
   }
 
-  function chooseReward(id, earned) {
-    state.rewardChoices[today()] = id;
-    if (id === 'tv' || id === 'both') state.tvUnlockedFor = App.isoAdd(today(), 1);
+  function chooseReward(ids, earned) {
+    state.rewardChoices[today()] = ids;
+    if (ids.includes('tv')) state.tvUnlockedFor = App.isoAdd(today(), 1);
     saveState();
     renderDoneScreen(false, earned);
   }
@@ -599,10 +606,7 @@ const S = (() => {
     const total = (progress && progress.blocksDone ? progress.blocksDone.reduce((s, b) => s + (b.right || 0), 0) : 0);
     if (!locked) confetti();
     const chosenId = (state.rewardChoices || {})[today()];
-    const rewards = Store.get('rewards') || [];
-    const chosenText = chosenId === 'both'
-      ? '🌟 ' + rewards.map(r => r.icon + ' ' + r.name).join(' + ')
-      : (rewards.find(r => r.id === chosenId) ? rewards.find(r => r.id === chosenId).icon + ' ' + rewards.find(r => r.id === chosenId).name : '');
+    const chosenText = chosenId ? chosenNames(chosenId) : '';
     $('#app').innerHTML = locked ? `
       <div class="lock-screen">
         <div class="lock-emoji">🔒</div>

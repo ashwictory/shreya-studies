@@ -8,10 +8,12 @@ const P = (() => {
     await Store.init();
     if (!Array.isArray(Store.get('rewards'))) Store.set('rewards', [
       { id: 'tv', name: 'TV time', icon: '📺', starCost: 0 },
-      { id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }
+      { id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 },
+      { id: 'restaurant', name: 'Restaurant dinner', icon: '🍴', starCost: 0, perfectOnly: true }
     ]);
     const rw = Store.get('rewards');
     if (!rw.some(r => r.id === 'dinner')) { rw.push({ id: 'dinner', name: 'Special dinner', icon: '🍽️', starCost: 0 }); Store.set('rewards', rw); }
+    if (!rw.some(r => r.id === 'restaurant')) { rw.push({ id: 'restaurant', name: 'Restaurant dinner', icon: '🍴', starCost: 0, perfectOnly: true }); Store.set('rewards', rw); }
     if (!Store.get('settings')) Store.set('settings', { dailyMinutes: 60, noSchool: [] });
     if (sessionStorage.getItem('parentAuth') === '1') return renderPortal();
     renderGate();
@@ -109,9 +111,10 @@ const P = (() => {
     const state = Store.get('state') || {};
     const chosenId = ((state.rewardChoices || {})[date]);
     if (chosenId) {
-      const chosenText = chosenId === 'both' ? 'BOTH — perfect day! (' + rewards.map(r => r.name).join(' + ') + ')'
-        : (rewards.find(r => r.id === chosenId) || { name: chosenId }).name;
-      lines.push(`🎁 Reward earned: ${chosenText}.`);
+      const ids = Array.isArray(chosenId) ? chosenId : (chosenId === 'both' ? ['tv', 'dinner'] : [chosenId]);
+      const names = ids.map(id => (rewards.find(r => r.id === id) || { name: id }).name).join(' + ');
+      const perfect = Array.isArray(chosenId) && chosenId.length >= 2;
+      lines.push(`🎁 Reward earned: ${perfect ? '🌟 PERFECT DAY — ' : ''}${names}.`);
     } else if (p.completed) lines.push('🎁 She has not picked her reward yet (or quit before choosing).');
     return { mins, acc, lines };
   }
@@ -172,8 +175,9 @@ const P = (() => {
     const unlocked = state.parentUnlockDate === App.todayISO();
     const todayProgress = Store.get('progress/' + App.todayISO());
     const chosenId = ((state.rewardChoices || {})[App.todayISO()]);
-    const rewardStatus = chosenId === 'both' ? 'BOTH — perfect day! 🌟'
-      : chosenId ? (rewards.find(r => r.id === chosenId) || { name: chosenId }).name
+    const rewardStatus = chosenId
+      ? (Array.isArray(chosenId) ? chosenId.map(id => (rewards.find(r => r.id === id) || { name: id }).name).join(' + ') + (chosenId.length >= 2 ? ' 🌟' : '')
+        : (rewards.find(r => r.id === chosenId) || { name: chosenId }).name)
       : todayProgress && todayProgress.completed ? 'not picked yet'
       : '— (she picks after finishing the hour)';
     $('#pmain').innerHTML = `
@@ -194,8 +198,8 @@ const P = (() => {
         <input id="nsDate" type="date" /><button id="nsAdd" class="btn">Add</button>
       </section>
       <section class="p-card"><h2>Rewards</h2>
-        <p class="sub">After finishing the hour she picks ONE reward (perfect day = she can take BOTH). TV time unlocks the next day; special dinner is yours to serve.</p>
-        <div id="rewardList">${rewards.map(r => `<div class="reward-row"><span>${r.icon} ${r.name}</span>${(r.id !== 'tv' && r.id !== 'dinner') ? `<button data-id="${r.id}" class="chip-x reward-x">×</button>` : ''}</div>`).join('')}</div>
+        <p class="sub">After finishing the hour she picks ONE reward (📺 TV time or 🍽️ Special dinner). Perfect day (all answers right on the first try) = Restaurant dinner 🍴 unlocks as a bonus, on top of her pick. TV time unlocks the next day; dinners are yours to serve.</p>
+        <div id="rewardList">${rewards.map(r => `<div class="reward-row"><span>${r.icon} ${r.name}</span>${(r.id !== 'tv' && r.id !== 'dinner' && r.id !== 'restaurant') ? `<button data-id="${r.id}" class="chip-x reward-x">×</button>` : ''}</div>`).join('')}</div>
         <input id="rwName" placeholder="Reward name (e.g. Ice cream)" />
         <input id="rwIcon" placeholder="Emoji" maxlength="4" />
         <input id="rwCost" type="number" placeholder="Star cost" min="0" />
