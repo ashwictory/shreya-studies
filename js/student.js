@@ -61,7 +61,19 @@ const S = (() => {
   function skippedToday() { return progress && progress.skipped; }
 
   /* Mascot + clouds (visual friendliness) */
-  const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁', '🥟'];
+  const BAO_SVG = `<svg viewBox="0 0 100 100" class="bao-svg" aria-label="Bao the squishy dumpling">
+  <ellipse cx="50" cy="60" rx="38" ry="30" fill="#fff7ec" stroke="#e5c9a0" stroke-width="3"/>
+  <path d="M24 46 Q31 22 50 22 Q69 22 76 46" fill="#fff7ec" stroke="#e5c9a0" stroke-width="3"/>
+  <path d="M39 25 L42 42 M50 22 L50 40 M61 25 L58 42" stroke="#e5c9a0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="38" cy="58" rx="4" ry="5.5" fill="#3a2e5c"/>
+  <ellipse cx="62" cy="58" rx="4" ry="5.5" fill="#3a2e5c"/>
+  <circle cx="39.5" cy="56" r="1.4" fill="#fff"/>
+  <circle cx="63.5" cy="56" r="1.4" fill="#fff"/>
+  <ellipse cx="27" cy="68" rx="6" ry="3.5" fill="#ffb9c1" opacity=".85"/>
+  <ellipse cx="73" cy="68" rx="6" ry="3.5" fill="#ffb9c1" opacity=".85"/>
+  <path d="M44 68 Q50 74 56 68" stroke="#3a2e5c" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>`;
+const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁', 'BAO'];
   function addClouds() {
     if (document.querySelector('.cloud')) return;
     document.body.insertAdjacentHTML('beforeend',
@@ -128,7 +140,7 @@ const S = (() => {
         <div class="stats"><span class="streak">🔥 ${state.streak}</span><span class="stars">⭐ ${state.stars}</span></div>
       </header>
       <div class="mascot-row">
-        <div class="mascot" id="mascot">${mascotOf(today())}</div>
+        <div class="mascot" id="mascot">${mascotOf(today()) === 'BAO' ? BAO_SVG : mascotOf(today())}</div>
         <div class="bubble">${App.esc(mascotSays())}</div>
       </div>
       ${tvToday ? `<div class="tv-banner">📺 TV time is unlocked today — enjoy!</div>` : ''}

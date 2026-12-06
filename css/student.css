@@ -48,8 +48,9 @@ body {
   font-size: 58px; line-height: 1; background: #fff; border-radius: 50%;
   width: 84px; height: 84px; display: flex; align-items: center; justify-content: center;
   border: 4px solid var(--coral); box-shadow: 0 6px 0 rgba(255, 138, 92, .3);
-  animation: bounce 2.4s ease-in-out infinite; cursor: pointer;
+  animation: bounce 2.4s ease-in-out infinite; cursor: pointer; overflow: hidden;
 }
+.bao-svg { width: 74px; height: 74px; }
 @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .bubble {
   background: #fff; border: 3px solid var(--border); border-radius: 22px 22px 22px 4px;
