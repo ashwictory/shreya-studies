@@ -61,7 +61,7 @@ const S = (() => {
   function skippedToday() { return progress && progress.skipped; }
 
   /* Mascot + clouds (visual friendliness) */
-  const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸'];
+  const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁', '🥟'];
   function addClouds() {
     if (document.querySelector('.cloud')) return;
     document.body.insertAdjacentHTML('beforeend',
@@ -346,6 +346,7 @@ const S = (() => {
     if (!act) return finishBlock(i, b, startedAt, timerId);
     if (act.type === 'quiz') return runQuiz(i, b, activityId, act, startedAt, timerId);
     if (act.type === 'match') return runMatch(i, b, activityId, act, startedAt, timerId);
+    if (act.type === 'shade') return runShade(i, b, activityId, act, startedAt, timerId);
     finishBlock(i, b, startedAt, timerId);
   }
 
@@ -446,6 +447,67 @@ const S = (() => {
           $('#match-fb').textContent = 'Hmm, not a pair — try again! 🤔';
         }
       });
+    }
+    draw();
+  }
+
+  /* Interactive shading: tap the parts to show the fraction, then check. */
+  function runShade(i, b, activityId, act, startedAt, timerId) {
+    const questions = App.shuffle(act.questions.map(q => Object.assign({}, q)));
+    let idx = 0, right = 0, wrong = 0;
+    const stage = $('#stage');
+    function draw() {
+      if (idx >= questions.length) {
+        saveBlockResult(i, b, activityId, startedAt, { right, wrong });
+        return finishWithPadding(i, b, startedAt, timerId);
+      }
+      const q = questions[idx];
+      let partsHtml;
+      if (q.shape === 'circle') {
+        const wedges = [];
+        const step = 360 / q.parts;
+        for (let k = 0; k < q.parts; k++) {
+          const a1 = (-90 + k * step) * Math.PI / 180;
+          const a2 = (-90 + (k + 1) * step) * Math.PI / 180;
+          const x1 = 60 + 48 * Math.cos(a1), y1 = 60 + 48 * Math.sin(a1);
+          const x2 = 60 + 48 * Math.cos(a2), y2 = 60 + 48 * Math.sin(a2);
+          wedges.push(`<path class="shade-part" data-k="${k}" d="M60 60 L ${x1.toFixed(1)} ${y1.toFixed(1)} A 48 48 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" />`);
+        }
+        partsHtml = `<svg viewBox="0 0 120 120" class="shade-svg">${wedges.join('')}</svg>`;
+      } else {
+        partsHtml = `<div class="shade-bar">${Array.from({ length: q.parts }, (_, k) => `<button class="shade-part shade-rect" data-k="${k}"></button>`).join('')}</div>`;
+      }
+      stage.innerHTML = `
+        <div class="card quiz-card">
+          <div class="quiz-count">${idx + 1} / ${questions.length}</div>
+          <h2>${App.esc(q.label)}</h2>
+          <p class="sub dark">Tap the parts to shade <b>${App.esc(q.label)}</b>, then check!</p>
+          ${partsHtml}
+          <div id="feedback"></div>
+        </div>`;
+      const sel = new Set();
+      stage.querySelectorAll('.shade-part').forEach(p => p.addEventListener('click', () => {
+        const k = Number(p.dataset.k);
+        if (sel.has(k)) { sel.delete(k); p.classList.remove('on'); }
+        else { sel.add(k); p.classList.add('on'); }
+      }));
+      const check = document.createElement('button');
+      check.className = 'big-btn'; check.textContent = 'Check my shading! ✔';
+      check.onclick = () => {
+        stage.querySelectorAll('.shade-part').forEach(x => x.disabled = true);
+        const ok = sel.size === q.shade;
+        if (ok) right++; else wrong++;
+        const fb = $('#feedback');
+        fb.innerHTML = ok
+          ? `<div class="fb good">✅ Perfect! ${q.shade} of ${q.parts} parts = ${q.label}!</div>`
+          : `<div class="fb oops">🙈 You shaded ${sel.size}, but ${q.label} means <b>${q.shade} of ${q.parts}</b> parts. Try to spot the pattern!</div>`;
+        App.speak(ok ? 'Perfect! ' + q.shade + ' of ' + q.parts + ' parts.' : q.label + ' means ' + q.shade + ' of ' + q.parts + ' parts.');
+        const nxt = document.createElement('button');
+        nxt.className = 'big-btn'; nxt.textContent = idx + 1 < questions.length ? 'Next →' : 'Finish mission 🎉';
+        nxt.onclick = () => { idx++; draw(); };
+        fb.appendChild(nxt);
+      };
+      stage.querySelector('.quiz-card').appendChild(check);
     }
     draw();
   }

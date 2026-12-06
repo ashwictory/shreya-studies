@@ -70,6 +70,26 @@ const CONTENT = {
       'frac-match-equals': { type: 'match', title: 'Fraction Match-Up', instructions: 'Tap a fraction, then tap the one that equals it!', pairs: [
         ['1/2', '5/10'], ['2/3', '4/6'], ['1 whole', '8/8'], ['1/4', '2/8'], ['3/3', '1 whole pizza'], ['1/3', '2/6'], ['3/4', '6/8'], ['1/5', '2/10']
       ]},
+      'frac-shade': { type: 'shade', title: 'Fraction Shading Studio', questions: [
+        { shape: 'bar', parts: 2, shade: 1, label: '1/2' },
+        { shape: 'circle', parts: 3, shade: 2, label: '2/3' },
+        { shape: 'bar', parts: 8, shade: 3, label: '3/8' },
+        { shape: 'circle', parts: 5, shade: 4, label: '4/5' },
+        { shape: 'bar', parts: 6, shade: 1, label: '1/6' },
+        { shape: 'circle', parts: 4, shade: 3, label: '3/4' },
+        { shape: 'bar', parts: 10, shade: 7, label: '7/10' },
+        { shape: 'circle', parts: 8, shade: 5, label: '5/8' }
+      ]},
+      'frac-shade-2': { type: 'shade', title: 'Shading Challenge', questions: [
+        { shape: 'circle', parts: 6, shade: 1, label: '1/6' },
+        { shape: 'bar', parts: 5, shade: 2, label: '2/5' },
+        { shape: 'circle', parts: 10, shade: 5, label: '5/10 — exactly one half!' },
+        { shape: 'bar', parts: 3, shade: 2, label: '2/3' },
+        { shape: 'circle', parts: 8, shade: 4, label: '4/8 — what is that the same as?' },
+        { shape: 'bar', parts: 4, shade: 4, label: '4/4 — the whole thing!' },
+        { shape: 'circle', parts: 2, shade: 1, label: '1/2' },
+        { shape: 'bar', parts: 8, shade: 5, label: '5/8' }
+      ]},
       'frac-practice-test': { type: 'quiz', title: '🍕 Fractions Practice Test', practice: true, questions: [
         { q: 'Which fraction shows 3 parts shaded out of 8 equal parts?', choices: ['8/3', '3/8', '3/5', '11/8'], answer: 1, explain: 'Shaded parts on top, total parts on bottom: 3/8.' },
         { q: 'What is 9/4 as a mixed number?', choices: ['2 1/4', '1 5/4', '2 4/9', '1 1/4'], answer: 0, explain: '8/4 = 2 wholes, with 1/4 left: 2 1/4.' },
@@ -235,6 +255,13 @@ const CONTENT = {
         <p>Pronouns: <b>he, she, it, they, we, I</b> — and <b>his, her, its, their, our</b> for showing whose.</p>
         <p><b>Golden rule:</b> the pronoun must match its noun! One girl → <b>she</b>. Two dogs → <b>they</b>. "The dogs wagged <b>their</b> tails." 🐕🐕</p>`
       },
+      'ela-learn-pov': {
+        title: 'Who is telling the story?',
+        html: `<p>Every story has a <b>narrator</b> — the person telling it. And here's the big idea: <b>different people can see the same event differently!</b></p>
+        <ul><li><b>First person</b> — a character tells it. Look for <b>I, me, my</b>. ("I lost my kite and felt sad.")</li>
+        <li><b>Third person</b> — someone outside tells it. Look for <b>he, she, they, names</b>. ("Mia lost her kite and felt sad.")</li></ul>
+        <p>Two friends watch the same soccer game, but one says it was exciting and one says it was too long. Same game — <b>different points of view</b>! Good readers ask: whose eyes am I seeing through? 👀</p>`
+      },
       'ela-learn-races': {
         title: 'The R.A.C.E.S. writing plan',
         html: `<p>When you answer a reading question in writing, use <b>R.A.C.E.S.</b>:</p>
@@ -275,6 +302,14 @@ const CONTENT = {
         { q: 'What is the past tense of "eat"?', choices: ['eated', 'ate', 'eating', 'will eat'], answer: 1, explain: 'Irregular: eat → ate.' },
         { q: 'What is the past tense of "go"?', choices: ['goed', 'gone', 'went', 'going'], answer: 2, explain: 'Irregular: go → went.' },
         { q: '"Tomorrow we will review." Which tense is that?', choices: ['Past', 'Present', 'Future'], answer: 2, explain: '"Will review" happens in the future.' }
+      ]},
+      'ela-pov-quiz': { type: 'quiz', title: 'Spot the Storyteller', questions: [
+        { q: '"I grabbed my backpack and ran for the bus." Who is telling this?', choices: ['A character in the story (first person)', 'Someone outside the story (third person)', 'The bus driver'], answer: 0, explain: '"I" and "my" mean a character is telling it — first person.' },
+        { q: '"Ben forgot his homework at home." Who is telling this?', choices: ['A character (first person)', 'Someone outside (third person)', 'The homework'], answer: 1, explain: 'No "I" — an outside narrator tells about Ben: third person.' },
+        { q: 'Which words are clues for FIRST person?', choices: ['I, me, my', 'He, she, they', 'Once upon a time'], answer: 0, explain: 'I, me, my — the narrator is IN the story.' },
+        { q: 'Two kids watch the same magic show. One loved it, one was bored. Why do they see it differently?', choices: ['They have different points of view', 'There were two shows', 'Magic is not real', 'One was asleep'], answer: 0, explain: 'Same event, different points of view — that\u2019s Unit 4\u2019s big question!' },
+        { q: '"We planted seeds and watched them grow." Who is telling this?', choices: ['A character (first person)', 'Someone outside (third person)'], answer: 0, explain: '"We" and "our" style words = first person narrator.' },
+        { q: 'A story says "Lily was nervous, but Sam was excited." What does this show?', choices: ['They felt differently about the same thing', 'Lily was wrong', 'Sam was wrong', 'They were at different events'], answer: 0, explain: 'Same moment, different feelings — comparing points of view!' }
       ]}
     }
   },
@@ -322,6 +357,70 @@ const CONTENT = {
         { q: 'A TRICYCLE has how many wheels?', choices: ['One', 'Two', 'Three'], answer: 2, explain: 'tri- = three!' },
         { q: 'BIMONTHLY means happening every ___ months.', choices: ['one', 'two', 'three'], answer: 1, explain: 'bi- = two.' },
         { q: 'A UNICORN has one ___!', choices: ['horn', 'eye', 'tail'], answer: 0, explain: 'uni- = one horn!' }
+      ]}
+    }
+  },
+
+  /* ---------------- SCIENCE: WATER CYCLE (SOL 3.7) ---------------- */
+  watercycle: {
+    label: 'Water Cycle', icon: '💧', color: '#2fa8e0',
+    learn: {
+      'wc-learn-1': {
+        title: 'Water, water everywhere!',
+        html: `<p>Water covers most of Earth — and almost all of it is in the <b>oceans</b> (salty water!).</p>
+        <p>A <b>reservoir</b> is a place where water is stored: oceans, lakes, rivers, ponds, and even water hidden underground! 🌊</p>
+        <p>Living things need fresh water to survive, so we take care of our rivers, lakes, and groundwater.</p>`
+      },
+      'wc-learn-2': {
+        title: 'The Water Cycle: water\u2019s big adventure',
+        html: `<p>Earth never runs out of water because it <b>recycles</b> it — round and round, forever. That\u2019s the <b>water cycle</b>:</p>
+        <ul><li><b>Evaporation</b> — the sun heats water, and it turns into an invisible vapor that floats up like steam ☀️</li>
+        <li><b>Condensation</b> — high in the cold sky, vapor cools into tiny drops that make <b>clouds</b> ☁️</li>
+        <li><b>Precipitation</b> — drops get heavy and fall as <b>rain, snow, sleet, or hail</b> 🌧️</li>
+        <li><b>Collection</b> — water runs off into rivers, lakes, oceans, and groundwater — back to the reservoirs!</li></ul>
+        <p>Then… it all starts again. Round and round!</p>`
+      },
+      'wc-learn-3': {
+        title: 'The sun is the boss',
+        html: `<p>What makes the whole water cycle go? <b>THE SUN!</b> Its energy heats the water so it can evaporate. No sun = no cycle!</p>
+        <p>Water is important to all life on Earth — plants, animals, and people. The same water a dinosaur drank long ago might be in YOUR glass today. That\u2019s the water cycle for you! 🦕🥛</p>`
+      }
+    },
+    activities: {
+      'wc-quiz-1': { type: 'quiz', title: 'Water Wonders', questions: [
+        { q: 'What is a reservoir?', choices: ['A place where water is stored', 'A kind of cloud', 'A water slide', 'A storm'], answer: 0, explain: 'Oceans, lakes, rivers, ponds and groundwater are all reservoirs.' },
+        { q: 'Where is most of Earth\u2019s water?', choices: ['In the salty oceans', 'In puddles', 'In swimming pools', 'In your water bottle'], answer: 0, explain: 'Oceans hold almost all of Earth\u2019s water — and it\u2019s salty!' },
+        { q: 'What makes evaporation happen?', choices: ['The sun\u2019s energy heating the water', 'The moon pulling on it', 'Wind chills', 'Clouds squeezing'], answer: 0, explain: 'The sun heats water into invisible vapor — that\u2019s the engine of the cycle.' },
+        { q: 'When water vapor cools into tiny drops, that makes…', choices: ['Clouds (condensation)', 'Oceans', 'Lightning', 'Rainbows'], answer: 0, explain: 'Condensation: vapor cools high in the sky and forms clouds.' },
+        { q: 'Which of these is precipitation?', choices: ['Rain, snow, sleet, and hail', 'Clouds and fog', 'Steam from a kettle', 'A river'], answer: 0, explain: 'Precipitation is water FALLING from clouds.' },
+        { q: 'After it rains, where does runoff water collect?', choices: ['Rivers, lakes, oceans and groundwater', 'Inside clouds', 'In the sun', 'Nowhere'], answer: 0, explain: 'Runoff flows back into reservoirs — and the cycle starts again!' },
+        { q: 'Why is it called a CYCLE?', choices: ['It goes round and round, never stopping', 'It rides a bicycle', 'It happens once', 'It is a circle shape'], answer: 0, explain: 'Water keeps repeating the same steps forever — a cycle!' },
+        { q: 'Which step comes FIRST in the water cycle?', choices: ['Evaporation', 'Precipitation', 'Collection', 'Condensation'], answer: 0, explain: 'The sun evaporates water first; it falls and collects after.' }
+      ]},
+      'wc-quiz-2': { type: 'quiz', title: 'Cycle Challenge', questions: [
+        { q: 'A puddle disappears on a sunny day. What happened?', choices: ['It evaporated', 'It hid', 'It froze', 'It rained'], answer: 0, explain: 'The sun evaporated the puddle into vapor.' },
+        { q: 'Water vapor is…', choices: ['An invisible gas', 'Tiny fish', 'Ice cubes', 'Salt water'], answer: 0, explain: 'Evaporated water floats up as invisible vapor — you can\u2019t see it!' },
+        { q: 'What is groundwater?', choices: ['Water hidden underground', 'Water on the ground after rain only', 'A water park', 'Ground-up ice'], answer: 0, explain: 'Water soaks into the soil and rocks — another reservoir!' },
+        { q: 'Why does water matter to living things?', choices: ['All plants, animals and people need it to live', 'It makes candy', 'Only fish need it', 'It doesn\u2019t matter'], answer: 0, explain: 'Water is important to all life on Earth.' },
+        { q: 'You see fog on a cold morning. That\u2019s water vapor…', choices: ['Condensing into tiny drops', 'Evaporating', 'Freezing solid', 'Disappearing'], answer: 0, explain: 'Condensation you can SEE — tiny drops hanging in the air.' },
+        { q: 'What powers (drives) the whole water cycle?', choices: ['The energy of the sun', 'The wind', 'Trains', 'The water itself'], answer: 0, explain: 'The sun\u2019s energy heats water and keeps the cycle spinning.' },
+        { q: 'Snow, sleet and hail are all types of…', choices: ['Precipitation', 'Evaporation', 'Condensation', 'Reservoirs'], answer: 0, explain: 'Anything that falls from clouds is precipitation.' },
+        { q: 'Where did the water in your glass MAYBE come from long ago?', choices: ['A dinosaur drank the same water — Earth recycles it!', 'It was made in a factory long ago', 'Water is brand new each day', 'It came from space'], answer: 0, explain: 'Earth\u2019s water keeps recycling — the same water, round and round for millions of years!' }
+      ]},
+      'wc-match': { type: 'match', title: 'Cycle Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
+        ['Evaporation', 'Sun turns water to vapor'], ['Condensation', 'Vapor makes clouds'], ['Precipitation', 'Rain, snow, sleet, hail'], ['Reservoir', 'Place water is stored'], ['Runoff', 'Water flowing to rivers'], ['Groundwater', 'Water under the ground']
+      ]},
+      'wc-practice-test': { type: 'quiz', title: '💧 Water Cycle Practice Test', practice: true, questions: [
+        { q: 'Put in order: what happens after condensation?', choices: ['Precipitation falls', 'Evaporation starts', 'The sun comes out', 'Water collects in oceans first'], answer: 0, explain: 'Condensation (clouds) → precipitation (falls).'},
+        { q: 'The sun\u2019s energy causes…', choices: ['Evaporation', 'Condensation', 'Groundwater', 'Reservoirs'], answer: 0, explain: 'Sun heats water → evaporation.' },
+        { q: 'Oceans, lakes and rivers are all…', choices: ['Reservoirs', 'Precipitation', 'Vapor', 'Clouds'], answer: 0, explain: 'Places water is stored = reservoirs.' },
+        { q: 'Vapor rises, cools, and turns into drops. This is…', choices: ['Condensation', 'Evaporation', 'Runoff', 'Collection'], answer: 0, explain: 'Cooling vapor condenses into cloud drops.' },
+        { q: 'Rain falling from a cloud is…', choices: ['Precipitation', 'Condensation', 'Evaporation', 'A reservoir'], answer: 0, explain: 'Falling water = precipitation.' },
+        { q: 'Water flowing off land into rivers is called…', choices: ['Runoff', 'Vapor', 'Snow', 'Evaporation'], answer: 0, explain: 'Runoff carries water back to reservoirs.' },
+        { q: 'Most of Earth\u2019s water is…', choices: ['Salty ocean water', 'Fresh lake water', 'Frozen', 'In clouds'], answer: 0, explain: 'The oceans hold almost all of it.' },
+        { q: 'What would happen if the sun stopped shining?', choices: ['The water cycle would stop', 'It would rain more', 'Nothing changes', 'Oceans would freeze instantly'], answer: 0, explain: 'No sun\u2019s energy = no evaporation = the cycle stops.' },
+        { q: 'Which is TRUE about Earth\u2019s water?', choices: ['It recycles round and round', 'It is used up and never returns', 'It only exists in oceans', 'It falls only as rain'], answer: 0, explain: 'The same water recycles forever through the cycle.' },
+        { q: 'A farmer\u2019s well pulls up water from…', choices: ['Groundwater', 'A cloud', 'Evaporation', 'The water cycle\u2019s end'], answer: 0, explain: 'Wells reach groundwater — water stored underground.' }
       ]}
     }
   }

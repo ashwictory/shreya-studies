@@ -230,6 +230,17 @@ body {
   animation: pop .5s;
 }
 
+/* shading studio */
+.shade-bar { display: flex; gap: 4px; margin: 12px 0; }
+.shade-rect {
+  flex: 1; height: 72px; border: 3px solid #b9a8f0; border-radius: 8px;
+  background: #fff; cursor: pointer; padding: 0; transition: background .1s;
+}
+.shade-svg { width: 220px; max-width: 80%; display: block; margin: 10px auto; }
+.shade-svg .shade-part { fill: #fff; stroke: #7c5cf0; stroke-width: 2; cursor: pointer; }
+.shade-part.on { background: #ffb43d; }
+.shade-svg .shade-part.on { fill: #ffb43d; }
+
 /* confetti */
 .confetti { position: fixed; top: -20px; z-index: 50; font-size: 22px; animation: fall linear forwards; pointer-events: none; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
