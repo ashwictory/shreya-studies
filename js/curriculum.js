@@ -171,13 +171,38 @@ const WEEKS = [
     ]
   }
 ];
+/* Exam-eve ramp: the day before a test, that subject gets a second block
+   (30 min of focus); a non-essential block is dropped to keep the day ~60 min. */
+function examRamp(blocks, dateISO) {
+  let out = blocks.slice();
+  for (const e of EXAMS) {
+    if (App.daysUntil(e.date) !== 1) continue;
+    const idx = out.findIndex(b => b.content === e.subject);
+    if (idx === -1) continue;
+    const count = out.filter(b => b.content === e.subject).length;
+    if (count >= 2) continue;
+    const acts = CONTENT[e.subject] ? CONTENT[e.subject].activities : {};
+    const used = new Set(out.flatMap(b => b.activities));
+    const pool = Object.keys(acts).filter(a => !acts[a].practice && !used.has(a));
+    const all = Object.keys(acts).filter(a => !acts[a].practice);
+    const actId = pool[0] || all[0] || out[idx].activities[0];
+    out.splice(idx + 1, 0, { content: e.subject, learn: null, activities: [actId], minutes: 15,
+      why: '🚨 ' + e.label + ' is TOMORROW — extra ' + (CONTENT[e.subject] ? CONTENT[e.subject].label : e.subject) + ' focus!' });
+    for (let i = out.length - 1; i >= 0; i--) {
+      const b = out[i];
+      if (b.content !== e.subject && b.content !== 'ela' && b.minutes <= 15) { out.splice(i, 1); break; }
+    }
+  }
+  return out;
+}
+
 /* Resolve a date's plan. Weeks may define per-day plans and/or an
    `everyday` plan (used for repeating break weeks). */
 function getPlanForDate(dateISO) {
   for (const w of WEEKS) {
     if (dateISO >= w.start && dateISO <= w.end) {
       const plan = (w.days && w.days[dateISO]) || w.everyday;
-      if (plan) return { week: w, blocks: plan };
+      if (plan) return { week: w, blocks: examRamp(plan, dateISO) };
     }
   }
   const fallback = [

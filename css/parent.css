@@ -30,6 +30,20 @@ body { margin: 0; background: #f4f3fa; color: var(--ink); font-family: -apple-sy
 .day-col li { margin: 6px 0; font-size: 14px; }
 .day-col em { color: var(--muted); font-style: normal; font-size: 12px; }
 
+/* question peek */
+.peek details { margin: 2px 0; }
+.peek summary { cursor: pointer; list-style: none; }
+.peek summary::-webkit-details-marker { display: none; }
+.peek summary::after { content: ' ▸'; color: var(--muted); font-size: 11px; }
+.peek details[open] summary::after { content: ' ▾'; }
+.peek summary em { display: block; }
+.q-list { background: #f8f7fd; border-radius: 8px; padding: 8px 10px; margin: 6px 0; }
+.q-act { margin: 6px 0; font-size: 13px; }
+.q-act b { color: var(--accent); }
+.q-act em { color: var(--muted); font-size: 11px; }
+.q-item { margin: 4px 0 4px 4px; font-size: 13px; }
+.q-ans { color: #2e8b57; font-weight: 600; }
+
 .trend { display: flex; gap: 10px; align-items: flex-end; min-height: 80px; }
 .trend-day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
 .trend-bar { width: 34px; background: linear-gradient(180deg, #8f7bff, #5b4fe8); border-radius: 6px 6px 0 0; min-height: 4px; }

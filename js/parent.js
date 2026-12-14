@@ -67,11 +67,8 @@ const P = (() => {
       const d = App.daysUntil(e.date);
       return `<div class="exam-card"><b>${e.icon} ${e.label}</b><span>${App.prettyDate(e.date)} — ${d < 0 ? 'done ✓' : d === 0 ? 'TODAY' : d + ' days away'}</span></div>`;
     }).join('');
-    const days = Object.keys(w.days).map(date => {
-      const blocks = w.days[date].map(b => {
-        const c = CONTENT[b.content];
-        return `<li><b>${c.icon} ${c.label}</b> — ${App.esc(b.why)} <em>(${b.minutes} min)</em></li>`;
-      }).join('');
+    const days = Object.keys(w.days || {}).map(date => {
+      const blocks = examRamp(w.days[date], date).map(b => blockPeek(b));
       const today = date === App.todayISO();
       return `<div class="day-col ${today ? 'today' : ''}">
         <h3>${App.dayName(date)} <small>${App.prettyDate(date)}</small></h3><ul>${blocks}</ul></div>`;
@@ -80,6 +77,29 @@ const P = (() => {
       <section class="p-card"><h2>Exams</h2><div class="exams-row">${exams}</div></section>
       <section class="p-card"><h2>Week of ${App.prettyDate(w.start)}</h2><p class="sub">${w.summary || ''}</p>
       <div class="week-grid">${days}</div></section>`;
+  }
+
+  /* Expandable question preview for one block — click a topic to see every question + answer. */
+  function blockPeek(b) {
+    const c = CONTENT[b.content];
+    if (!c) return `<li>?</li>`;
+    const actLists = b.activities.map(aid => {
+      const a = c.activities[aid];
+      if (!a) return '';
+      let items = '';
+      if (a.type === 'quiz') items = a.questions.map(q =>
+        `<div class="q-item">• ${App.esc(q.q)} <span class="q-ans">✓ ${App.esc(q.choices[q.answer])}</span></div>`).join('');
+      else if (a.type === 'match') items = a.pairs.map(p =>
+        `<div class="q-item">• ${App.esc(p[0])} <span class="q-ans">✓ ${App.esc(p[1])}</span></div>`).join('');
+      else if (a.type === 'shade') items = a.questions.map(q =>
+        `<div class="q-item">• Shade <b>${App.esc(q.label)}</b> <span class="q-ans">(${q.parts} parts)</span></div>`).join('');
+      return `<div class="q-act"><b>${App.esc(a.title)}</b> <em>(${a.type})</em>${items}</div>`;
+    }).join('');
+    const learnLine = b.learn && c.learn[b.learn] ? `<div class="q-act"><b>📖 Lesson: ${App.esc(c.learn[b.learn].title)}</b></div>` : '';
+    return `<li class="peek"><details>
+      <summary><b>${c.icon} ${c.label}</b> — ${App.esc(b.why)} <em>(${b.minutes} min)</em></summary>
+      <div class="q-list">${learnLine}${actLists}</div>
+    </details></li>`;
   }
 
   /* ---------------- DAILY REPORTS ---------------- */
