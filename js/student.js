@@ -80,6 +80,7 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
       '<div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>');
   }
   function mascotOf(todayISO) {
+    if (todayISO === '2026-12-14') return 'BAO'; // special Bao day
     const n = new Date(todayISO + 'T12:00:00').getDate();
     return MASCOTS[n % MASCOTS.length];
   }
