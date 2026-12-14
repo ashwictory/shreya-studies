@@ -42,7 +42,10 @@ const CONTENT = {
         { q: 'A chocolate bar is cut into 8 equal pieces. You eat 3. What fraction is LEFT?', choices: ['3/8', '5/8', '8/3', '8/5'], answer: 1, explain: '8 pieces minus 3 eaten = 5 pieces left: 5/8.' },
         { q: 'A pizza is cut into 2 equal halves. What does the 2 tell you?', choices: ['How many pizzas', 'The whole is cut into 2 equal parts', 'How many you ate', 'Nothing'], answer: 1, explain: 'The denominator says the whole was cut into 2 equal parts.' },
         { q: 'A pizza is cut into 10 equal slices and nobody has eaten any. What fraction of pizza is there?', choices: ['10/10', '1/10', '10/1', '9/10'], answer: 0, explain: 'All 10 of 10 slices = the whole thing.' },
-        { q: '1 out of 3 equal parts is shaded. What fraction is shaded?', choices: ['1/3', '3/1', '1/2', '3/3'], answer: 0, explain: '1 shaded part out of 3 equal parts = 1/3.' }
+        { q: '1 out of 3 equal parts is shaded. What fraction is shaded?', choices: ['1/3', '3/1', '1/2', '3/3'], answer: 0, explain: '1 shaded part out of 3 equal parts = 1/3.' },
+        { q: 'Max eats 2/6 of a cake. Nina eats 1/3 of the same cake. Who ate more?', choices: ['Max', 'Nina', 'They ate the same amount'], answer: 2, explain: '2/6 = 1/3 — two sixths of a cake IS one third! Equivalent fractions again.' },
+        { q: 'Which fraction is NOT equal to one half?', choices: ['4/8', '5/10', '6/10', '2/4'], answer: 2, explain: '4/8, 5/10 and 2/4 are all exactly half. 6/10 = 3/5 — more than half!' },
+        { q: 'A recipe needs 3/4 cup of sugar. You already put in 1/2 cup. How much MORE do you need?', choices: ['1/4 cup', '1/2 cup', '1/3 cup', '2/4 cup'], answer: 0, explain: '1/2 = 2/4. Two fourths plus one more fourth = 3/4. So 1/4 cup more.' }
       ]},
       'frac-quiz-improper': { type: 'quiz', title: 'Improper Fractions & Mixed Numbers', questions: [
         { q: 'What is 7/4 as a mixed number?', choices: ['1 3/4', '7 1/4', '1 1/4', '2 3/4'], answer: 0, explain: '4/4 makes 1 whole, with 3/4 left over: 1 3/4.' },
@@ -54,7 +57,10 @@ const CONTENT = {
         { q: 'What is 5/2 as a mixed number?', choices: ['2 1/2', '1 2/5', '5 1/2', '2 5/2'], answer: 0, explain: '4/2 = 2 wholes, with 1/2 left: 2 1/2.' },
         { q: 'What is 7/3 as a mixed number?', choices: ['1 4/3', '2 1/3', '3 1/3', '2 3/3'], answer: 1, explain: '6/3 = 2 wholes, with 1/3 left: 2 1/3.' },
         { q: 'What is 2 1/4 as an improper fraction?', choices: ['4/8', '8/4', '9/4', '6/4'], answer: 2, explain: '2 wholes = 8/4, plus 1/4 = 9/4.' },
-        { q: 'Which improper fraction equals exactly 3?', choices: ['3/4', '7/4', '12/4', '4/7'], answer: 2, explain: 'Twelve 4ths = three 4/4 wholes: 12/4 = 3.' }
+        { q: 'Which improper fraction equals exactly 3?', choices: ['3/4', '7/4', '12/4', '4/7'], answer: 2, explain: 'Twelve 4ths = three 4/4 wholes: 12/4 = 3.' },
+        { q: 'How many 1/3 pieces make 2 whole pies?', choices: ['3', '5', '6', '2'], answer: 2, explain: 'Three thirds per whole, so 2 wholes = 6 thirds.' },
+        { q: 'What is 17/5 as a mixed number?', choices: ['3 2/5', '2 7/5', '3 1/5', '1 12/5'], answer: 0, explain: '15/5 = 3 wholes, with 2/5 left: 3 2/5.' },
+        { q: 'Jill walks 11/4 miles. Jack walks 2 1/2 miles. Who walked farther?', choices: ['Jill', 'Jack', 'Exactly the same'], answer: 1, explain: '11/4 = 2 3/4. Two and 3/4 miles beats two and a half!' }
       ]},
       'frac-quiz-compare': { type: 'quiz', title: 'Comparing Fractions', questions: [
         { q: 'Which is more candy: 3/8 of a bar or 5/8 of the same bar?', choices: ['3/8', '5/8', 'They are the same'], answer: 1, explain: 'Same size pieces — 5 pieces is more than 3.' },
@@ -65,7 +71,10 @@ const CONTENT = {
         { q: 'Which is more: 6/8 or 3/8?', choices: ['6/8', '3/8', 'The same'], answer: 0, explain: 'Same size pieces — 6 is more than 3.' },
         { q: 'Which is smaller: 5/6 or 2/6?', choices: ['5/6', '2/6', 'The same'], answer: 1, explain: 'Same size pieces — 2 is less than 5.' },
         { q: 'Which is more: 1/2 or 3/4 of the same pizza?', choices: ['1/2', '3/4', 'The same'], answer: 1, explain: '3/4 is more than half; 1/2 is exactly half. So 3/4 wins!' },
-        { q: 'Which fraction is MORE than 1 whole?', choices: ['3/4', '4/4', '1/4', '7/4'], answer: 3, explain: '7/4 is one whole plus 3/4 more — improper!' }
+        { q: 'Which fraction is MORE than 1 whole?', choices: ['3/4', '4/4', '1/4', '7/4'], answer: 3, explain: '7/4 is one whole plus 3/4 more — improper!' },
+        { q: 'Which is more: 2/3 or 3/4?', choices: ['2/3', '3/4', 'They are equal'], answer: 1, explain: 'Both are one piece away from a whole — but fourths are smaller, so 3/4 is missing less. 3/4 wins!' },
+        { q: 'Which fraction is greater than 1/2 but less than 1 whole?', choices: ['3/8', '5/8', '8/8', '1/4'], answer: 1, explain: 'Half of 8 is 4, so 5/8 is just over half — and less than 8/8.' },
+        { q: 'Five friends share a candy bar equally. What fraction does each friend get?', choices: ['1/5', '1/4', '5/5', '1/2'], answer: 0, explain: 'One bar cut into 5 equal shares = 1/5 each.' }
       ]},
       'frac-match-equals': { type: 'match', title: 'Fraction Match-Up', instructions: 'Tap a fraction, then tap the one that equals it!', pairs: [
         ['1/2', '5/10'], ['2/3', '4/6'], ['1 whole', '8/8'], ['1/4', '2/8'], ['3/3', '1 whole pizza'], ['1/3', '2/6'], ['3/4', '6/8'], ['1/5', '2/10']
@@ -128,7 +137,9 @@ const CONTENT = {
         { q: 'Two same-size squares pushed side by side make a…', choices: ['Triangle', 'Rectangle', 'Circle', 'Pentagon'], answer: 1, explain: 'Combining two squares makes a longer rectangle.' },
         { q: 'How many sides does a hexagon have?', choices: ['5', '6', '7', '8'], answer: 1, explain: 'HEX means six.' },
         { q: 'Cutting (subdividing) a square in half gives you two…', choices: ['Rectangles', 'Circles', 'Triangles only', 'Pentagons'], answer: 0, explain: 'Slice it straight down the middle: two rectangles!' },
-        { q: 'Which polygon has the MOST sides?', choices: ['Pentagon', 'Hexagon', 'Octagon', 'Triangle'], answer: 2, explain: 'Octagon = 8 sides; hexagon = 6; pentagon = 5; triangle = 3.' }
+        { q: 'Which polygon has the MOST sides?', choices: ['Pentagon', 'Hexagon', 'Octagon', 'Triangle'], answer: 2, explain: 'Octagon = 8 sides; hexagon = 6; pentagon = 5; triangle = 3.' },
+        { q: 'A square is a special rectangle because…', choices: ['It has 4 right angles AND all sides equal', 'It has 3 sides', 'It is round', 'It has curved sides'], answer: 0, explain: 'A rectangle needs 4 right angles; the square adds equal sides — still a rectangle!' },
+        { q: 'Which polygon has MORE sides than a hexagon?', choices: ['Triangle', 'Pentagon', 'Octagon', 'Rectangle'], answer: 2, explain: 'Octagon = 8 sides; a hexagon has only 6.' }
       ]}
     }
   },
@@ -187,7 +198,8 @@ const CONTENT = {
         { q: 'What did scribes usually write ON?', choices: ['Papyrus', 'Clay tablets', 'Stone walls only', 'Cloth scrolls'], answer: 0, explain: 'Papyrus — paper made from river reeds.' },
         { q: 'In Egyptian society, who was at the BOTTOM of the pyramid?', choices: ['Pharaoh', 'Farmers', 'Scribes', 'Cats'], answer: 1, explain: 'Farmers fed everyone — the base of the social pyramid.' },
         { q: 'What food did Egyptians make from their wheat?', choices: ['Bread', 'Cheese', 'Olives', 'Fish stew'], answer: 0, explain: 'Bread was the most important food in Ancient Egypt.' },
-        { q: 'What statue with a lion’s body stands near the Great Pyramid?', choices: ['The Sphinx', 'The Great Lion of Cairo', 'A mummy statue', 'The Obelisk'], answer: 0, explain: 'The Sphinx — a lion with a pharaoh’s head!' }
+        { q: 'What statue with a lion’s body stands near the Great Pyramid?', choices: ['The Sphinx', 'The Great Lion of Cairo', 'A mummy statue', 'The Obelisk'], answer: 0, explain: 'The Sphinx — a lion with a pharaoh’s head!' },
+        { q: 'Why was the shaduf SO important to Egyptian farmers?', choices: ['Their fields were away from the river and needed water brought to them', 'It was a fun ride', 'It made crops grow sweeter', 'It scared away birds'], answer: 0, explain: 'After the flood shrank back, fields far from the Nile still needed water — the shaduf brought it.' }
       ]},
       'egypt-match': { type: 'match', title: 'Egypt Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
         ['Hieroglyphics', 'Picture writing'], ['Papyrus', 'Paper from a reed'], ['Pharaoh', 'King of Egypt'], ['Shaduf', 'Water-lifting tool'], ['Scribe', 'Schooled writer'], ['Pyramid', 'Stone tomb'], ['Nile', 'Longest river'], ['Mummy', 'Wrapped for the afterlife'], ['Sphinx', 'Lion statue with a human head']
@@ -228,7 +240,8 @@ const CONTENT = {
         { q: 'Fossils teach us about…', choices: ['What lived long ago', 'Next year\'s weather', 'Which animals can fly today', 'What the sun is made of'], answer: 0, explain: 'Fossils are clues about plants and animals from long ago.' },
         { q: 'A chameleon changing color to hide is an example of…', choices: ['Camouflage', 'Migration', 'Hibernation', 'Singing'], answer: 0, explain: 'Changing to blend in = camouflage.' },
         { q: 'Why do arctic animals like polar bears have thick fur?', choices: ['To stay warm', 'To look pretty', 'To swim faster', 'To store snacks'], answer: 0, explain: 'Thick fur is a physical adaptation for the cold.' },
-        { q: 'An owl’s amazing night vision helps it…', choices: ['Hunt at night', 'See in color', 'Fly silently', 'Stay warm'], answer: 0, explain: 'A body feature that helps it survive — an adaptation!' }
+        { q: 'An owl’s amazing night vision helps it…', choices: ['Hunt at night', 'See in color', 'Fly silently', 'Stay warm'], answer: 0, explain: 'A body feature that helps it survive — an adaptation!' },
+        { q: 'A camel can walk for days in the desert with very little water. This ability is…', choices: ['A physical adaptation', 'A behavioral adaptation', 'Migration', 'Hibernation'], answer: 0, explain: 'Its body is BUILT to store energy and water — physical!' }
       ]},
       'ada-match': { type: 'match', title: 'Physical or Behavioral?', instructions: 'Tap an adaptation, then tap its type!', pairs: [
         ['Thick fur', 'Physical'], ['Migration', 'Behavioral'], ['Camouflage coloring', 'Physical'], ['Hibernation', 'Behavioral'], ['Building a nest', 'Behavioral'], ['Long sticky tongue', 'Physical']
@@ -291,7 +304,9 @@ const CONTENT = {
         { q: 'Each of the boys brought ___ lunch.', choices: ['their', 'his', 'them', 'they'], answer: 1, explain: '"Each of the boys" means one boy at a time → his.' },
         { q: 'The cat licked ___ paws.', choices: ['its', 'their', 'our', 'his'], answer: 0, explain: 'One animal → its.' },
         { q: 'The flowers are beautiful. Do you smell ___?', choices: ['it', 'them', 'him', 'us'], answer: 1, explain: 'Many flowers → them.' },
-        { q: 'My friends and ___ studied together.', choices: ['me', 'I', 'they', 'us'], answer: 1, explain: 'My friends and I = we did it together.' }
+        { q: 'My friends and ___ studied together.', choices: ['me', 'I', 'they', 'us'], answer: 1, explain: 'My friends and I = we did it together.' },
+        { q: 'The puppies chased ___ tails.', choices: ['its', 'their', 'her', 'his'], answer: 1, explain: 'More than one puppy → their.' },
+        { q: 'The team wore ___ matching jerseys.', choices: ['its', 'their', 'his', 'them'], answer: 1, explain: 'A team is many people acting together → their.' }
       ]},
       'ela-tense-quiz': { type: 'quiz', title: 'Verb Tense Time Machine', questions: [
         { q: 'What is the past tense of "run"?', choices: ['runned', 'ran', 'running', 'will run'], answer: 1, explain: 'Irregular verb: run → ran.' },
@@ -309,7 +324,9 @@ const CONTENT = {
         { q: 'Which words are clues for FIRST person?', choices: ['I, me, my', 'He, she, they', 'Once upon a time'], answer: 0, explain: 'I, me, my — the narrator is IN the story.' },
         { q: 'Two kids watch the same magic show. One loved it, one was bored. Why do they see it differently?', choices: ['They have different points of view', 'There were two shows', 'Magic is not real', 'One was asleep'], answer: 0, explain: 'Same event, different points of view — that\u2019s Unit 4\u2019s big question!' },
         { q: '"We planted seeds and watched them grow." Who is telling this?', choices: ['A character (first person)', 'Someone outside (third person)'], answer: 0, explain: '"We" and "our" style words = first person narrator.' },
-        { q: 'A story says "Lily was nervous, but Sam was excited." What does this show?', choices: ['They felt differently about the same thing', 'Lily was wrong', 'Sam was wrong', 'They were at different events'], answer: 0, explain: 'Same moment, different feelings — comparing points of view!' }
+        { q: 'A story says "Lily was nervous, but Sam was excited." What does this show?', choices: ['They felt differently about the same thing', 'Lily was wrong', 'Sam was wrong', 'They were at different events'], answer: 0, explain: 'Same moment, different feelings — comparing points of view!' },
+        { q: 'A story says: "I was furious. Sam, meanwhile, thought the whole thing was hilarious." What do we learn?', choices: ['Two characters saw the same event differently', 'Sam started the fire', 'The narrator is Sam', 'Nothing happened'], answer: 0, explain: 'One event, two very different points of view — the heart of Unit 4!' },
+        { q: 'Which sentence is told in THIRD person?', choices: ['I love pizza.', 'She loves pizza.', 'We love pizza.'], answer: 1, explain: 'Third person points AT someone: she, he, they.' }
       ]}
     }
   },
@@ -346,7 +363,9 @@ const CONTENT = {
         { q: 'dark + ness = the state of being dark. What is "sweetness"?', choices: ['The state of being sweet', 'A sweet candy', 'Very sour', 'Able to be sweet'], answer: 0, explain: 'sweet + -ness = the state of being sweet.' },
         { q: 'wash + able = ?', choices: ['washable', 'washness', 'washment', 'washible'], answer: 0, explain: 'Able to be washed = washable.' },
         { q: 'Which word means "the state of being sick"?', choices: ['sickment', 'sickness', 'sickable', 'sick'], answer: 1, explain: 'sick + -ness = sickness.' },
-        { q: 'commit + ment = ?', choices: ['commitable', 'commitness', 'commitment', 'commit'], answer: 2, explain: 'The result of committing = commitment.' }
+        { q: 'commit + ment = ?', choices: ['commitable', 'commitness', 'commitment', 'commit'], answer: 2, explain: 'The result of committing = commitment.' },
+        { q: 'Complete it: "That plan is not work___" (it cannot be done).', choices: ['-able → workable', '-ness → workness', '-ment → workment'], answer: 0, explain: 'Able to be worked = workable.' },
+        { q: 'A "readable" book is one you can…', choices: ['read easily', 'read again and again only', 'not read', 'eat'], answer: 0, explain: 'read + -able = able to be read.' }
       ]},
       'ph-prefix-quiz': { type: 'quiz', title: 'Prefix Pop', questions: [
         { q: 'How many wheels does a BICYCLE have?', choices: ['One', 'Two', 'Three', 'Ten'], answer: 1, explain: 'bi- means two!' },
@@ -356,7 +375,9 @@ const CONTENT = {
         { q: 'A UNICYCLE has how many wheels?', choices: ['One', 'Two', 'Three'], answer: 0, explain: 'uni- = one.' },
         { q: 'A TRICYCLE has how many wheels?', choices: ['One', 'Two', 'Three'], answer: 2, explain: 'tri- = three!' },
         { q: 'BIMONTHLY means happening every ___ months.', choices: ['one', 'two', 'three'], answer: 1, explain: 'bi- = two.' },
-        { q: 'A UNICORN has one ___!', choices: ['horn', 'eye', 'tail'], answer: 0, explain: 'uni- = one horn!' }
+        { q: 'A UNICORN has one ___!', choices: ['horn', 'eye', 'tail'], answer: 0, explain: 'uni- = one horn!' },
+        { q: 'A TRIPOD stands on ___ legs.', choices: ['one', 'two', 'three'], answer: 2, explain: 'tri- = three legs holds a camera steady!' },
+        { q: 'Which of these is ONE of something?', choices: ['unicorn', 'bicycle', 'tricycle', 'triangle'], answer: 0, explain: 'uni- = one (horn). The others are two (bi-) or three (tri-).' }
       ]}
     }
   },
@@ -395,7 +416,9 @@ const CONTENT = {
         { q: 'Which of these is precipitation?', choices: ['Rain, snow, sleet, and hail', 'Clouds and fog', 'Steam from a kettle', 'A river'], answer: 0, explain: 'Precipitation is water FALLING from clouds.' },
         { q: 'After it rains, where does runoff water collect?', choices: ['Rivers, lakes, oceans and groundwater', 'Inside clouds', 'In the sun', 'Nowhere'], answer: 0, explain: 'Runoff flows back into reservoirs — and the cycle starts again!' },
         { q: 'Why is it called a CYCLE?', choices: ['It goes round and round, never stopping', 'It rides a bicycle', 'It happens once', 'It is a circle shape'], answer: 0, explain: 'Water keeps repeating the same steps forever — a cycle!' },
-        { q: 'Which step comes FIRST in the water cycle?', choices: ['Evaporation', 'Precipitation', 'Collection', 'Condensation'], answer: 0, explain: 'The sun evaporates water first; it falls and collects after.' }
+        { q: 'Which step comes FIRST in the water cycle?', choices: ['Evaporation', 'Precipitation', 'Collection', 'Condensation'], answer: 0, explain: 'The sun evaporates water first; it falls and collects after.' },
+        { q: 'A raindrop lands on a mountain and flows down to the sea. Which TWO steps is it doing?', choices: ['Precipitation then collection', 'Evaporation then condensation', 'Collection then precipitation', 'Condensation then evaporation'], answer: 0, explain: 'Falling = precipitation; flowing to the sea = collection (runoff).' },
+        { q: 'You see dew drops on the grass early in the morning. Which step made them?', choices: ['Condensation', 'Evaporation', 'Precipitation', 'Collection'], answer: 0, explain: 'Overnight, vapor cooled into tiny liquid drops — condensation!' }
       ]},
       'wc-quiz-2': { type: 'quiz', title: 'Cycle Challenge', questions: [
         { q: 'A puddle disappears on a sunny day. What happened?', choices: ['It evaporated', 'It hid', 'It froze', 'It rained'], answer: 0, explain: 'The sun evaporated the puddle into vapor.' },
@@ -405,7 +428,9 @@ const CONTENT = {
         { q: 'You see fog on a cold morning. That\u2019s water vapor…', choices: ['Condensing into tiny drops', 'Evaporating', 'Freezing solid', 'Disappearing'], answer: 0, explain: 'Condensation you can SEE — tiny drops hanging in the air.' },
         { q: 'What powers (drives) the whole water cycle?', choices: ['The energy of the sun', 'The wind', 'Trains', 'The water itself'], answer: 0, explain: 'The sun\u2019s energy heats water and keeps the cycle spinning.' },
         { q: 'Snow, sleet and hail are all types of…', choices: ['Precipitation', 'Evaporation', 'Condensation', 'Reservoirs'], answer: 0, explain: 'Anything that falls from clouds is precipitation.' },
-        { q: 'Where did the water in your glass MAYBE come from long ago?', choices: ['A dinosaur drank the same water — Earth recycles it!', 'It was made in a factory long ago', 'Water is brand new each day', 'It came from space'], answer: 0, explain: 'Earth\u2019s water keeps recycling — the same water, round and round for millions of years!' }
+        { q: 'Where did the water in your glass MAYBE come from long ago?', choices: ['A dinosaur drank the same water — Earth recycles it!', 'It was made in a factory long ago', 'Water is brand new each day', 'It came from space'], answer: 0, explain: 'Earth\u2019s water keeps recycling — the same water, round and round for millions of years!' },
+        { q: 'Why do clouds form HIGH in the sky instead of near the ground?', choices: ['Vapor rises and then cools high up, so condensation happens there', 'Clouds are too heavy to be low', 'Rain pushes them up', 'The sun paints them there'], answer: 0, explain: 'Warm vapor rises until cold air turns it into drops — that\u2019s condensation, up high.' },
+        { q: 'What would need to happen for ocean water to become rain?', choices: ['Evaporate, then condense into clouds, then fall', 'Freeze first', 'Nothing — oceans are already rain', 'It must flow to a river first'], answer: 0, explain: 'Even salty ocean water evaporates (the salt stays behind!), condenses, then falls as fresh rain.' }
       ]},
       'wc-match': { type: 'match', title: 'Cycle Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
         ['Evaporation', 'Sun turns water to vapor'], ['Condensation', 'Vapor makes clouds'], ['Precipitation', 'Rain, snow, sleet, hail'], ['Reservoir', 'Place water is stored'], ['Runoff', 'Water flowing to rivers'], ['Groundwater', 'Water under the ground']
