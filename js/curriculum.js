@@ -176,7 +176,9 @@ const WEEKS = [
 function examRamp(blocks, dateISO) {
   let out = blocks.slice();
   for (const e of EXAMS) {
-    if (App.daysUntil(e.date) !== 1) continue;
+    // distance from THIS day (not today) so the week view shows ramps only on true exam-eves
+    const delta = Math.round((new Date(e.date + 'T12:00:00') - new Date(dateISO + 'T12:00:00')) / 86400000);
+    if (delta !== 1) continue;
     const idx = out.findIndex(b => b.content === e.subject);
     if (idx === -1) continue;
     const count = out.filter(b => b.content === e.subject).length;
