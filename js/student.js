@@ -108,10 +108,18 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
   /* ---------------- HOME ---------------- */
   function render() {
     progress = Store.get('progress/' + today());
-    if (progress && !progress.blocksDone) { progress.blocksDone = []; progress.answers = progress.answers || {}; progress.reflection = progress.reflection || {}; saveProgress(); }
+    if (progress && !progress.blocksDone) { progress.blocksDone = []; progress.answers = progress.answers || {}; progress.reflection = progress.reflection || {}; }
+    if (progress && progress.blocksDone && !progress.blocksCompleted) {
+      progress.blocksCompleted = [...new Set(progress.blocksDone.map(d => d.blockIndex).filter(x => x >= 0))];
+    }
+    if (progress && progress.blocksDone) saveProgress();
     if (isDoneToday() && !parentUnlocked()) return renderDoneScreen(true);
+    if (isDoneToday() && parentUnlocked() && !((state.rewardChoices || {})[today()])) return renderRewardChoice(0);
     if (skippedToday() && !parentUnlocked()) return renderSkipped();
-    if (mode === 'main' && progress && progress.blocksDone && progress.blocksDone.length > 0 && !isDoneToday()) return renderOrder(true);
+    if (mode === 'main' && progress && progress.blocksDone && progress.blocksDone.length > 0 && !isDoneToday()) {
+      if (!plan) return startDay(); // refresh mid-day: rebuild the saved plan
+      return renderOrder(true);
+    }
     renderHome();
   }
 
@@ -174,16 +182,23 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
 
   /* ---------------- START DAY / ORDER PICKER ---------------- */
   function startDay() {
+    if (progress && progress.planBlocks && progress.blocksDone && progress.blocksDone.length > 0 && !progress.completed) {
+      plan = { blocks: progress.planBlocks }; // resume the exact same mission order
+      return renderOrder(true);
+    }
     const p = getPlanForDate(today());
     plan = { blocks: App.shuffle(p.blocks), week: p.week };
     if (!progress) {
       progress = { startedAt: new Date().toISOString(), blocksDone: [], answers: {}, reflection: {}, completed: false, skipped: false };
-      saveProgress();
     }
+    progress.planBlocks = plan.blocks;
+    saveProgress();
     renderOrder(false);
   }
 
   function renderOrder(resuming) {
+    const completedSet = new Set(progress.blocksCompleted || []);
+    if (completedSet.size >= blockCount() && !progress.completed) return renderTeachback();
     const doneMin = doneMinutes();
     const total = planMinutes();
     const done = progress.blocksDone.length;
@@ -650,11 +665,18 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
   /* Bonus missions (parent unlock): tomorrow's plan, today. */
   function startBonus() {
     mode = 'bonus';
-    const p = getPlanForDate(App.isoAdd(today(), 1));
-    plan = { blocks: App.shuffle(p.blocks), week: p.week };
-    progress = Store.get('progress-bonus/' + today()) ||
-      { startedAt: new Date().toISOString(), blocksDone: [], answers: {}, reflection: {}, completed: false, skipped: false };
-    saveProgress();
+    const existing = Store.get('progress-bonus/' + today());
+    if (existing && existing.planBlocks) {
+      plan = { blocks: existing.planBlocks };
+      progress = existing;
+    } else {
+      const p = getPlanForDate(App.isoAdd(today(), 1));
+      plan = { blocks: App.shuffle(p.blocks), week: p.week };
+      progress = existing ||
+        { startedAt: new Date().toISOString(), blocksDone: [], answers: {}, reflection: {}, completed: false, skipped: false };
+      progress.planBlocks = plan.blocks;
+      saveProgress();
+    }
     renderOrder(false);
   }
 
