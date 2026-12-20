@@ -20,7 +20,7 @@ const WEEKS = [
         { content: 'times', learn: 'times-learn-1', activities: ['times-quiz-1'], minutes: 15, why: 'Multiplication = groups of (test Jan 19!)' },
         { content: 'china', learn: 'china-learn-1', activities: ['china-quiz-geo'], minutes: 15, why: 'New unit: rivers and mountains of China' },
         { content: 'ela', learn: null, activities: ['ela-vocab-match'], minutes: 15, why: 'Brand new Unit 4 vocab' },
-        { content: 'phonics', learn: null, activities: ['ela-spelling-quiz'], minutes: 15, why: 'Vowel team spelling' }
+        { content: 'ela', learn: null, activities: ['ela-spelling-quiz'], minutes: 15, why: 'Vowel team spelling' }
       ],
       '2027-01-05': [
         { content: 'times', learn: null, activities: ['times-quiz-1'], minutes: 15, why: 'Times table sprint' },
@@ -136,7 +136,7 @@ const WEEKS = [
         { content: 'china', learn: null, activities: ['china-quiz-geo'], minutes: 15, why: 'Land & rulers' },
         { content: 'china', learn: null, activities: ['china-quiz-life'], minutes: 15, why: 'Inventions' },
         { content: 'ela', learn: null, activities: ['ela-pov-quiz'], minutes: 15, why: 'Points of view' },
-        { content: 'phonics', learn: null, activities: ['ela-spelling-quiz'], minutes: 15, why: 'Spelling' }
+        { content: 'ela', learn: null, activities: ['ela-spelling-quiz'], minutes: 15, why: 'Spelling' }
       ],
       '2027-01-22': [
         { content: 'china', learn: null, activities: ['china-practice-test'], minutes: 15, why: '🚨 China practice test #2' },
