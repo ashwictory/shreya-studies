@@ -283,18 +283,18 @@ const CONTENT = {
       }
     },
     activities: {
-      'ela-vocab-match': { type: 'match', title: 'Vocab Match', instructions: 'Tap a word, then tap its meaning!', pairs: [
-        ['vote', 'to make a choice'], ['suffrage', 'the right to vote'], ['amendment', 'a change to the Constitution'], ['monument', 'honors a person or event'], ['taxes', 'money paid to the government'], ['denied', 'told "no"'], ['centuries', 'hundreds of years'], ['timeless', 'never gets old'], ['million', 'a huge number']
+      'ela-vocab-match': { type: 'match', title: 'Vocab Match (Unit 4)', instructions: 'Tap a word, then tap its meaning!', pairs: [
+        ['furious', 'very, very angry'], ['hubbub', 'noisy confusion'], ['ridiculous', 'silly, makes no sense'], ['motionless', 'perfectly still'], ['recall', 'to remember'], ['resume', 'to start again'], ['spoiled', 'ruined'], ['adventurous', 'loves excitement and risks'], ['accused', 'said someone did wrong'], ['tropical', 'hot and steamy like a jungle']
       ]},
-      'ela-vocab-quiz': { type: 'quiz', title: 'Vocab Pop Quiz', questions: [
-        { q: 'In 1920, women finally won the right to ___.', choices: ['suffrage', 'taxes', 'monuments', 'unions'], answer: 0, explain: 'Suffrage means the right to vote.' },
-        { q: 'The 15th Amendment said a person could not be ___ the vote because of race.', choices: ['denied', 'voted', 'polled', 'united'], answer: 0, explain: '"Denied" means told no.' },
-        { q: 'We stood in line at the ___ to choose our leaders.', choices: ['polls', 'monuments', 'taxes', 'unions'], answer: 0, explain: 'People vote at the polls.' },
-        { q: 'The Lincoln ___ honors President Lincoln.', choices: ['amendment', 'monument', 'suffrage', 'denied'], answer: 1, explain: 'A monument is a statue or building that honors someone.' },
-        { q: 'The states joined in a ___ to form one country.', choices: ['denial', 'poll', 'union', 'tax'], answer: 2, explain: 'A union is people (or states!) joined as one.' },
-        { q: 'A ___ is 100 years, so ten of them make a thousand!', choices: ['century', 'monument', 'tax', 'vote'], answer: 0, explain: 'Centuries = hundreds of years.' },
-        { q: 'There were a ___ people at the parade — more than you can count!', choices: ['million', 'monument', 'poll', 'denial'], answer: 0, explain: 'A million is a very, very big number.' },
-        { q: 'Her kindness is ___ — it will never get old.', choices: ['timeless', 'taxed', 'denied', 'polling'], answer: 0, explain: 'Timeless means it never gets old.' }
+      'ela-vocab-quiz': { type: 'quiz', title: 'Vocab Pop Quiz (Unit 4)', questions: [
+        { q: 'The classroom was full of ___ when the goat walked in!', choices: ['hubbub', 'seedlings', 'flippers', 'stares'], answer: 0, explain: 'Hubbub — noisy confusion!' },
+        { q: 'Dad was ___ when the vase broke: red-faced and shouting!', choices: ['furious', 'motionless', 'promising', 'confused'], answer: 0, explain: 'Furious = very, very angry.' },
+        { q: 'The movie was so boring that it was ___.', choices: ['ridiculous', 'tropical', 'involved', 'recalled'], answer: 0, explain: 'Ridiculous — so silly it makes no sense.' },
+        { q: 'The frog sat ___ on the lily pad, not moving a muscle.', choices: ['motionless', 'furious', 'adventurous', 'spoiled'], answer: 0, explain: 'Motionless = perfectly still.' },
+        { q: 'Penguins have ___ instead of wings for swimming — like little flippers!', choices: ['flippers', 'seedlings', 'tolls', 'stares'], answer: 0, explain: 'Flippers help them zoom through water.' },
+        { q: 'The rain ___ our beach day — it was ruined.', choices: ['spoiled', 'resumed', 'recalled', 'accused'], answer: 0, explain: 'Spoiled means ruined.' },
+        { q: 'Palm trees and steamy weather are ___ places.', choices: ['tropical', 'ridiculous', 'involved', 'confused'], answer: 0, explain: 'Tropical = hot and steamy like the jungle.' },
+        { q: 'She stopped, then ___ reading from page one again.', choices: ['resumed', 'accused', 'spoiled', 'stared'], answer: 0, explain: 'Resume = start again after stopping.' }
       ]},
       'ela-pronoun-quiz': { type: 'quiz', title: 'Pronoun Practice', questions: [
         { q: 'Maria lost ___ book.', choices: ['her', 'their', 'its', 'our'], answer: 0, explain: 'One girl → her.' },
@@ -317,6 +317,22 @@ const CONTENT = {
         { q: 'What is the past tense of "eat"?', choices: ['eated', 'ate', 'eating', 'will eat'], answer: 1, explain: 'Irregular: eat → ate.' },
         { q: 'What is the past tense of "go"?', choices: ['goed', 'gone', 'went', 'going'], answer: 2, explain: 'Irregular: go → went.' },
         { q: '"Tomorrow we will review." Which tense is that?', choices: ['Past', 'Present', 'Future'], answer: 2, explain: '"Will review" happens in the future.' }
+      ]},
+      'ela-super-quiz': { type: 'quiz', title: 'Superlative Showdown', questions: [
+        { q: 'Tom is tall. Maya is taller. Dee is the ___ of all three!', choices: ['tallest', 'taller', 'tall'], answer: 0, explain: 'Comparing THREE or more people? Add -est: tallest.' },
+        { q: 'happy → happiest. What changed?', choices: ['The -y became -i before -est', 'It got a new letter s', 'Nothing', 'It doubled'], answer: 0, explain: 'Adjectives ending in -y: change y to i, then add -est: happiest!' },
+        { q: 'big → the biggest. What happened to the g?', choices: ['It doubled: biggest', 'It disappeared', 'It became j', 'Nothing'], answer: 0, explain: 'Short word, one vowel + one consonant: double the last letter — biggest!' },
+        { q: 'Which is correct: "This is the ___ movie ever!"?', choices: ['most exciting', 'excitingest', 'more exciting than anything'], answer: 0, explain: 'Long adjectives use MOST instead of -est: most exciting.' },
+        { q: 'complete the superlative: easy → ___', choices: ['easiest', 'easyest', 'more easy'], answer: 0, explain: 'easy ends in -y: change to i, add -est: easiest.' },
+        { q: 'Mount Everest is the ___ mountain on Earth.', choices: ['highest', 'higher', 'high'], answer: 0, explain: 'One mountain on top of ALL — highest!' }
+      ]},
+      'ela-spelling-quiz': { type: 'quiz', title: 'Vowel Team Spelling Bee', questions: [
+        { q: 'Which spelling is correct?', choices: ['booth', 'bothe', 'bouht'], answer: 0, explain: 'oo vowel team: b-oo-th.' },
+        { q: 'Which spelling is correct?', choices: ['couch', 'cowch', 'couche'], answer: 0, explain: 'ou vowel team: c-ou-ch.' },
+        { q: 'Which spelling is correct?', choices: ['toilet', 'toylat', 'toylet'], answer: 0, explain: 'oi vowel team: t-oi-let.' },
+        { q: 'Which spelling is correct?', choices: ['protein', 'protean', 'proteene'], answer: 0, explain: 'Surprise team ei: prot-ei-n!' },
+        { q: 'Which spelling is correct?', choices: ['oatmeal', 'otmeal', 'oatmeel'], answer: 0, explain: 'oa vowel team: o-a-t.' },
+        { q: 'Which spelling is correct?', choices: ['groan', 'growne', 'groan', 'grone'], answer: 0, explain: 'groan (to moan) uses oa; grown (grew) uses ow!' }
       ]},
       'ela-pov-quiz': { type: 'quiz', title: 'Spot the Storyteller', questions: [
         { q: '"I grabbed my backpack and ran for the bus." Who is telling this?', choices: ['A character in the story (first person)', 'Someone outside the story (third person)', 'The bus driver'], answer: 0, explain: '"I" and "my" mean a character is telling it — first person.' },
@@ -446,6 +462,190 @@ const CONTENT = {
         { q: 'What would happen if the sun stopped shining?', choices: ['The water cycle would stop', 'It would rain more', 'Nothing changes', 'Oceans would freeze instantly'], answer: 0, explain: 'No sun\u2019s energy = no evaporation = the cycle stops.' },
         { q: 'Which is TRUE about Earth\u2019s water?', choices: ['It recycles round and round', 'It is used up and never returns', 'It only exists in oceans', 'It falls only as rain'], answer: 0, explain: 'The same water recycles forever through the cycle.' },
         { q: 'A farmer\u2019s well pulls up water from…', choices: ['Groundwater', 'A cloud', 'Evaporation', 'The water cycle\u2019s end'], answer: 0, explain: 'Wells reach groundwater — water stored underground.' }
+      ]}
+    }
+  },
+
+  /* ---------------- MATH: DATA & GRAPHS (3.PS.1) ---------------- */
+  data: {
+    label: 'Data & Graphs', icon: '📊', color: '#2ec4b6',
+    learn: {
+      'data-learn-1': {
+        title: 'The data cycle',
+        html: `<p><b>Data</b> is information we collect — like counting favorite ice creams in your class!</p>
+        <p>Scientists and mathematicians use the <b>data cycle</b>:</p>
+        <ul><li><b>1. Ask</b> a question ("What ice cream do you like?")</li>
+        <li><b>2. Collect</b> the answers — use tally marks! | | | | = 4</li>
+        <li><b>3. Organize</b> — put it in a graph</li>
+        <li><b>4. Analyze</b> — what does it tell us? 🕵️</li></ul>`
+      },
+      'data-learn-2': {
+        title: 'Pictographs: graphs with pictures',
+        html: `<p>A <b>pictograph</b> uses pictures to show data. The <b>key</b> tells you what each picture is worth:</p>
+        <p>🐶 = 2 votes</p>
+        <p>Favorite pets: 🐶🐶🐶 for dogs, 🐱🐱 for cats.</p>
+        <p>Dogs: 3 pictures × 2 = <b>6 votes</b>! Always check the key first — one picture might mean 1, 2, 5 or even 10!</p>`
+      }
+    },
+    activities: {
+      'data-quiz-1': { type: 'quiz', title: 'Pictograph Detective', questions: [
+        { q: 'Favorite fruit pictograph (🍎 = 2 votes): apples 🍎🍎🍎, bananas 🍌🍌. How many votes for apples?', choices: ['3', '6', '2', '5'], answer: 1, explain: '3 pictures × 2 votes each = 6 votes.' },
+        { q: 'Same graph: 🍎🍎🍎 apples, 🍌🍌 bananas. How many MORE votes did apples get?', choices: ['1', '2', '6', '4'], answer: 1, explain: 'Apples 6, bananas 4. 6 − 4 = 2 more — one more picture!' },
+        { q: 'In a pictograph, what does the KEY tell you?', choices: ['What each picture is worth', 'The winner', 'The title', 'When to stop'], answer: 0, explain: 'Always check the key — a picture might mean 2, 5 or 10!' },
+        { q: '⭐ = 5 votes. The reading row has 4 stars. How many votes?', choices: ['9', '20', '45', '4'], answer: 1, explain: '4 pictures × 5 votes = 20 votes. Multiply!' },
+        { q: 'Which question could you answer by collecting data from classmates?', choices: ['What is everyone\u2019s favorite sport?', 'What is 6 × 7?', 'What day comes after Monday?', 'How do you spell tree?'], answer: 0, explain: 'Data questions collect people\u2019s answers or measurements!' },
+        { q: 'Tally marks: | | | |  — how many is that?', choices: ['3', '4', '5', '6'], answer: 1, explain: 'Four tallies = 4. (Five gets a diagonal slash!)' },
+        { q: 'A pictograph shows 👟 = 10 kids. Soccer has 3 shoes, dance has 2. How many kids picked dance?', choices: ['30', '20', '12', '5'], answer: 1, explain: '2 pictures × 10 = 20 kids.' },
+        { q: 'Which is step 1 of the data cycle?', choices: ['Ask a question', 'Make a graph', 'Publish', 'Analyze'], answer: 0, explain: 'It all starts with a question to investigate!' }
+      ]},
+      'data-quiz-2': { type: 'quiz', title: 'Data Analysis Challenge', questions: [
+        { q: 'A bar graph shows: soccer 8, swim 5, dance 3. Which got the FEWEST votes?', choices: ['Dance', 'Swim', 'Soccer'], answer: 0, explain: 'The shortest bar — dance with 3.' },
+        { q: 'Same graph (soccer 8, swim 5, dance 3): how many kids voted in ALL?', choices: ['13', '16', '8', '11'], answer: 1, explain: 'Add them all: 8 + 5 + 3 = 16.' },
+        { q: 'Soccer 8 vs dance 3 — how many MORE picked soccer?', choices: ['11', '5', '3', '8'], answer: 1, explain: '8 − 3 = 5 more.' },
+        { q: '🌞 = 4 sunny days. If July had 6 suns, how many sunny days?', choices: ['10', '24', '46', '6'], answer: 1, explain: '6 × 4 = 24 sunny days.' },
+        { q: 'You want to know the class\u2019s favorite color. Best way to collect data?', choices: ['Ask every classmate and tally their answers', 'Guess', 'Ask your dog', 'Only ask your best friend'], answer: 0, explain: 'Ask everyone in the group you\u2019re studying, and record with tallies!' },
+        { q: 'How many kids chose swim (👟 = 2)? Soccer 👟👟👟👟, swim 👟👟👟, dance 👟', choices: ['6', '3', '8', '2'], answer: 0, explain: '3 pictures × 2 = 6 kids.' },
+        { q: 'The title of a graph tells you…', choices: ['What the data is about', 'Who made it', 'The biggest number', 'The date'], answer: 0, explain: 'The title announces what question the data answers.' },
+        { q: 'Which graph shows data with PICTURES?', choices: ['Pictograph', 'Bar graph', 'Tally chart', 'Number line'], answer: 0, explain: 'PICTOgraph — pictures!' }
+      ]},
+      'data-match': { type: 'match', title: 'Data Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
+        ['Data', 'Collected information'], ['Pictograph', 'Graph with pictures'], ['Key', 'What each picture is worth'], ['Tally marks', 'Counting strokes'], ['Bar graph', 'Graph with bars'], ['Survey', 'Asking people questions']
+      ]},
+      'data-practice-test': { type: 'quiz', title: '📊 Data Practice Test', practice: true, questions: [
+        { q: '🍎 = 2. Apples have 5 pictures. How many votes?', choices: ['5', '7', '10', '2'], answer: 2, explain: '5 × 2 = 10 votes.' },
+        { q: 'Which comes right after COLLECTING data?', choices: ['Organize it into a graph', 'Ask a question', 'Eat a snack', 'Tell a story'], answer: 0, explain: 'Ask → collect → organize → analyze.' },
+        { q: 'Bar graph: cats 7, dogs 9. How many MORE dogs?', choices: ['2', '16', '9', '7'], answer: 0, explain: '9 − 7 = 2.' },
+        { q: '🔥 = 3. Winter has 4 fires, summer 1. How many fires total?', choices: ['7', '15', '12', '4'], answer: 1, explain: '(4 + 1) × 3 = 15.' },
+        { q: 'What do we call the information we collect?', choices: ['Data', 'Tallies', 'Keys', 'Titles'], answer: 0, explain: 'Data!' },
+        { q: '⭐ = 5. Which row shows 15 votes?', choices: ['⭐⭐⭐', '⭐⭐', '⭐⭐⭐⭐', '⭐'], answer: 0, explain: '3 × 5 = 15.' },
+        { q: 'Why do graphs have keys and labels?', choices: ['So people can understand what the data shows', 'To make them colorful', 'To hide the answer', 'No reason'], answer: 0, explain: 'Communicating results clearly is the last step of the data cycle!' },
+        { q: 'Tally: ||||  ||| — how many?', choices: ['7', '8', '9', '5'], answer: 0, explain: 'Four tallies plus three = 7.' },
+        { q: 'Which question is a DATA question?', choices: ['How many books did each kid read this month?', 'What is 9 + 1?', 'How do you spell book?', 'What is a noun?'], answer: 0, explain: 'It collects information from a group.' },
+        { q: 'Soccer 8, swim 5, dance 3. Which TWO together equal soccer\u2019s 8?', choices: ['Swim 5 + dance 3', 'Swim + swim', 'Dance + dance', 'None'], answer: 0, explain: '5 + 3 = 8 — neat pattern!' }
+      ]}
+    }
+  },
+
+  /* ---------------- MATH: MULTIPLICATION & DIVISION (3.CE.2) ---------------- */
+  times: {
+    label: 'Multiplication', icon: '✖️', color: '#e76f51',
+    learn: {
+      'times-learn-1': {
+        title: 'Multiplication = groups of',
+        html: `<p><b>3 × 4</b> means <b>3 groups of 4</b>. Picture 3 plates with 4 cookies each: 4 + 4 + 4 = 12 cookies!</p>
+        <ul><li><b>×0</b> — zero groups of anything = 0. 7 × 0 = 0!</li>
+        <li><b>×1</b> — one group of 7 is just 7. 8 × 1 = 8</li>
+        <li><b>×2</b> — doubles! 2 × 6 = 6 + 6 = 12</li>
+        <li><b>×5</b> — count by 5s: 5, 10, 15, 20… like the clock!</li>
+        <li><b>×10</b> — add a zero: 7 × 10 = 70</li></ul>`
+      },
+      'times-learn-2': {
+        title: 'Division = fair sharing',
+        html: `<p><b>Division</b> shares things equally. 10 ÷ 2 means: 10 cookies, 2 friends — how many each? Each gets <b>5</b>!</p>
+        <p>Division is multiplication\u2019s backwards twin: because 2 × 5 = 10, we know 10 ÷ 2 = 5. Knowing times tables makes division easy!</p>`
+      }
+    },
+    activities: {
+      'times-quiz-1': { type: 'quiz', title: 'Times Table Sprint', questions: [
+        { q: 'What is 2 × 7?', choices: ['14', '9', '27', '12'], answer: 0, explain: 'Doubles: 7 + 7 = 14.' },
+        { q: 'What is 5 × 3?', choices: ['15', '8', '53', '10'], answer: 0, explain: 'Count by 5s three times: 5, 10, 15.' },
+        { q: 'What is 10 × 6?', choices: ['60', '16', '66', '6'], answer: 0, explain: '×10 = add a zero: 60.' },
+        { q: 'What is 0 × 8?', choices: ['8', '0', '80', '1'], answer: 1, explain: 'Zero groups of anything is nothing: 0.' },
+        { q: 'What is 1 × 9?', choices: ['9', '10', '1', '0'], answer: 0, explain: 'One group of 9 is just 9.' },
+        { q: 'What is 2 × 8?', choices: ['16', '10', '28', '82'], answer: 0, explain: '8 + 8 = 16.' },
+        { q: 'What is 5 × 5?', choices: ['10', '25', '55', '20'], answer: 1, explain: 'Count by 5s five times: 25.' },
+        { q: 'What is 10 × 10?', choices: ['100', '20', '101', '110'], answer: 0, explain: 'Ten tens = 100!' }
+      ]},
+      'times-quiz-2': { type: 'quiz', title: 'Division & Word Problems', questions: [
+        { q: '12 cookies, 2 friends share fairly. How many each?', choices: ['6', '4', '2', '12'], answer: 0, explain: '12 ÷ 2 = 6 (because 2 × 6 = 12).' },
+        { q: 'There are 5 boxes with 2 marbles each. How many marbles?', choices: ['7', '10', '25', '12'], answer: 1, explain: '5 × 2 = 10 marbles.' },
+        { q: 'What is 20 ÷ 5?', choices: ['4', '5', '10', '25'], answer: 0, explain: 'How many 5s in 20? Four: 5, 10, 15, 20.' },
+        { q: 'What is 0 ÷ 4?', choices: ['0', '4', '1', 'Cannot do'], answer: 0, explain: 'Zero shared among 4 people: everyone gets 0.' },
+        { q: 'A spider has 8 legs. How many legs on 2 spiders?', choices: ['10', '16', '82', '8'], answer: 1, explain: '2 × 8 = 16.' },
+        { q: '15 ÷ 3 = ?', choices: ['5', '4', '12', '45'], answer: 0, explain: '3 × 5 = 15, so 15 ÷ 3 = 5.' },
+        { q: 'Every day you read 10 pages. How many pages in 5 days?', choices: ['15', '50', '105', '40'], answer: 1, explain: '5 × 10 = 50 pages.' },
+        { q: '18 kids, 2 equal teams. How many on each team?', choices: ['9', '8', '36', '6'], answer: 0, explain: '18 ÷ 2 = 9 per team.' }
+      ]},
+      'times-match': { type: 'match', title: 'Match the Facts', instructions: 'Tap a fact, then tap its answer!', pairs: [
+        ['2 × 9', '18'], ['5 × 4', '20'], ['10 × 3', '30'], ['0 × 7', '0'], ['1 × 6', '6'], ['2 × 5', '10']
+      ]},
+      'times-practice-test': { type: 'quiz', title: '✖️ Multiplication & Data Practice Test', practice: true, questions: [
+        { q: 'What is 5 × 8?', choices: ['40', '35', '58', '13'], answer: 0, explain: 'Count by 5s eight times: 40.' },
+        { q: 'What is 2 × 12? (Hint: double it!)', choices: ['24', '14', '212', '22'], answer: 0, explain: '12 + 12 = 24.' },
+        { q: 'What is 36 ÷ 6? (Hint: 6 × 6)', choices: ['6', '5', '30', '7'], answer: 0, explain: '6 × 6 = 36, so 36 ÷ 6 = 6.' },
+        { q: '7 friends get 2 stickers each. How many stickers?', choices: ['9', '14', '27', '7'], answer: 1, explain: '7 × 2 = 14.' },
+        { q: 'What is 10 × 8?', choices: ['80', '18', '108', '8'], answer: 0, explain: '×10: add a zero — 80.' },
+        { q: '🍎 = 2. 7 apples show in a pictograph. How many?', choices: ['9', '14', '27', '7'], answer: 1, explain: '7 × 2 = 14.' },
+        { q: 'What is 45 ÷ 5?', choices: ['9', '8', '40', '5'], answer: 0, explain: 'Count by 5s to 45: nine 5s. 45 ÷ 5 = 9.' },
+        { q: 'What is 1 × 100?', choices: ['100', '1', '101', '0'], answer: 0, explain: 'One group of 100 is 100.' },
+        { q: 'Division and multiplication are…', choices: ['Opposites (inverses)', 'The same thing', 'Enemies', 'Both adding'], answer: 0, explain: 'They undo each other: 2 × 5 = 10 undoes 10 ÷ 2 = 5.' },
+        { q: 'A pictograph key says 🐱 = 5. Cats have 6 pictures. Dogs have 5 pictures worth 6 (🐶 = 6). Which has more votes?', choices: ['Cats: 30', 'Dogs: 30 — a tie!', 'Dogs: 36', 'Cats: 36'], answer: 1, explain: 'Cats 6 × 5 = 30; dogs 5 × 6 = 30. A perfect tie!' }
+      ]}
+    }
+  },
+
+  /* ---------------- SOCIAL STUDIES: ANCIENT CHINA (SOL 3.5) ---------------- */
+  china: {
+    label: 'Ancient China', icon: '🏮', color: '#d64550',
+    learn: {
+      'china-learn-1': {
+        title: 'Land of rivers',
+        html: `<p>Ancient China was in <b>East Asia</b> — far across the world from Egypt! Like Egypt, China grew up around <b>rivers</b>:</p>
+        <ul><li>The <b>Huang He</b> (Yellow River) — called that because yellow mud colors its water</li>
+        <li>The <b>Yangtze</b> — the longest river in Asia</li></ul>
+        <p>Farmers planted <b>rice</b> in wet fields called paddies along the rivers. To the southwest stood the mighty <b>Himalaya</b> mountains — home of Mount Everest — and to the north lay the <b>Gobi Desert</b>. 🏔️🏜️</p>`
+      },
+      'china-learn-2': {
+        title: 'Emperors and the Great Wall',
+        html: `<p>Instead of pharaohs, China was ruled by an <b>emperor</b> — and ruling families called <b>dynasties</b> passed the throne down for generations.</p>
+        <p>An emperor named <b>Qin</b> (say "Chin") united ALL of China — people say the country\u2019s name, China, comes from him!</p>
+        <p>The greatest building project ever? The <b>Great Wall</b> — thousands of miles of wall built to keep invaders out. It is the longest structure humans ever built. 🧱</p>`
+      },
+      'china-learn-3': {
+        title: 'Incredible inventions 🏮',
+        html: `<p>Ancient Chinese inventors gave the world amazing things:</p>
+        <ul><li><b>Paper</b> — yes, paper was invented in China!</li>
+        <li><b>Silk</b> — super-soft cloth from silkworms. It was a SECRET for a thousand years!</li>
+        <li><b>Porcelain</b> — beautiful, delicate "china" dishes</li>
+        <li><b>Kites</b> and <b>fireworks</b> 🎆</li></ul>
+        <p>People drank <b>tea</b>, farmers grew rice and millet, and writing used beautiful <b>characters</b> — thousands of little drawings-turned-words!</p>`
+      }
+    },
+    activities: {
+      'china-quiz-geo': { type: 'quiz', title: 'China: Land & Rulers', questions: [
+        { q: 'Ancient China is on which continent?', choices: ['Asia', 'Africa', 'Europe', 'Australia'], answer: 0, explain: 'East Asia — very far from Egypt!' },
+        { q: 'Which TWO great rivers ran through Ancient China?', choices: ['Huang He and Yangtze', 'Nile and Amazon', 'Mississippi and Danube'], answer: 0, explain: 'The Huang He (Yellow River) and the Yangtze.' },
+        { q: 'Why is the Huang He called the YELLOW River?', choices: ['Yellow mud in the water', 'Yellow boats', 'Yellow fish', 'It glows'], answer: 0, explain: 'Yellow-brown mud (silt) colors the water.' },
+        { q: 'Which desert lies north of Ancient China?', choices: ['The Gobi', 'The Sahara', 'The Gobi Gurvansaikhan is too long so: Sahara again', 'Death Valley'], answer: 0, explain: 'The Gobi Desert!' },
+        { q: 'Who ruled Ancient China?', choices: ['An emperor', 'A pharaoh', 'A president', 'A scribe'], answer: 0, explain: 'Emperors ruled; their family lines were called dynasties.' },
+        { q: 'Why did ancient farmers build villages NEXT to rivers?', choices: ['Water for crops and fish to eat', 'Rivers were pretty', 'To surf', 'To hide from the emperor'], answer: 0, explain: 'Rivers meant drinking water, fish, and irrigation for rice paddies — just like the Nile in Egypt!' },
+        { q: 'Which mountains are southwest of China?', choices: ['The Himalayas', 'The Alps', 'The Appalachians', 'Mount Doom'], answer: 0, explain: 'The Himalayas — home of Mount Everest.' },
+        { q: 'What did farmers grow in wet fields called paddies?', choices: ['Rice', 'Coconuts', 'Cactus', 'Wheat only'], answer: 0, explain: 'Rice paddies — flooded fields perfect for rice.' }
+      ]},
+      'china-quiz-life': { type: 'quiz', title: 'China: Inventions & Life', questions: [
+        { q: 'Which everyday item was invented in Ancient China?', choices: ['Paper', 'Forks', 'Sandals', 'Doors'], answer: 0, explain: 'Paper! The world wrote on papyrus, clay or bark before that.' },
+        { q: 'What is silk?', choices: ['Super-soft cloth from silkworm cocoons', 'A kind of rice', 'A wall material', 'A tea'], answer: 0, explain: 'Silkworms spin silk cocoons; the Chinese discovered how to use the thread.' },
+        { q: 'Why was the Great Wall built?', choices: ['To keep invaders out', 'As a racetrack', 'To block the river', 'For kite flying'], answer: 0, explain: 'Thousands of miles of wall to protect China from northern invaders.' },
+        { q: 'The name "China" may come from the name of which emperor?', choices: ['Qin', 'Nixon', 'Chang', 'Xi'], answer: 0, explain: 'Emperor Qin (say "Chin") united China — and the country may be named after him!' },
+        { q: 'Which of these were invented in China?', choices: ['Kites and fireworks', 'Bicycles and scooters', 'Telephones', 'Trampolines'], answer: 0, explain: 'Kites AND fireworks — both Chinese inventions!' },
+        { q: 'What is porcelain?', choices: ['Beautiful delicate dishes ("fine china")', 'A silk jacket', 'A kind of tea', 'A wall brick'], answer: 0, explain: 'Porcelain dishes were so fine that dishes are still called "china"!' },
+        { q: 'Chinese writing uses…', choices: ['Characters — thousands of little symbols', 'An alphabet of 26 letters', 'Only numbers', 'Emoji'], answer: 0, explain: 'Each character is a word or idea — very different from our alphabet!' },
+        { q: 'What drink is China famous for?', choices: ['Tea', 'Soda', 'Juice', 'Milkshakes'], answer: 0, explain: 'Tea! The Chinese drank it first, thousands of years ago.' }
+      ]},
+      'china-match': { type: 'match', title: 'China Word Match', instructions: 'Tap a word, then tap what it means!', pairs: [
+        ['Emperor', 'Ruler of China'], ['Dynasty', 'Ruling family'], ['Huang He', 'Yellow River'], ['Silk', 'Soft cloth from worms'], ['Paper', 'Invented in China'], ['Great Wall', 'Longest structure ever'], ['Porcelain', 'Fine dishes'], ['Paddies', 'Rice fields'], ['Fireworks', 'Chinese invention'], ['Himalayas', 'Giant mountains']
+      ]},
+      'china-practice-test': { type: 'quiz', title: '🏮 China Practice Test', practice: true, questions: [
+        { q: 'Ancient China was in the ____ of Asia.', choices: ['East', 'West', 'Middle', 'South Pole'], answer: 0, explain: 'East Asia.' },
+        { q: 'The Yangtze is famous for being…', choices: ['The longest river in Asia', 'The yellowest water', 'A mountain', 'The saltiest'], answer: 0, explain: 'The Yangtze is Asia\u2019s longest river.' },
+        { q: 'What connected keeping silkworms to making beautiful cloth?', choices: ['Silk', 'Paper', 'Tea', 'Porcelain'], answer: 0, explain: 'Silk thread from cocoons became China\u2019s famous cloth.' },
+        { q: 'Who passed the throne down through ruling families?', choices: ['Dynasties of emperors', 'Farmers', 'The Great Wall', 'Scribes'], answer: 0, explain: 'Dynasties — emperor families ruling for generations.' },
+        { q: 'Rice grew best in…', choices: ['Wet paddies along rivers', 'The Gobi Desert', 'Mountain tops', 'The ocean'], answer: 0, explain: 'Flooded fields called paddies.' },
+        { q: 'The Himalayas and the Gobi Desert are…', choices: ['Natural barriers around China', 'Two Chinese cities', 'Emperor names', 'Inventions'], answer: 0, explain: 'Mountains and deserts made China hard to invade.' },
+        { q: 'Which invention came from Ancient China?', choices: ['Paper', 'The computer', 'The telephone', 'The car'], answer: 0, explain: 'Paper — one of China\u2019s greatest gifts to the world.' },
+        { q: 'Tea, kites, fireworks, silk and paper were all…', choices: ['Chinese firsts', 'Egyptian gifts', 'Roman projects', 'Greek games'], answer: 0, explain: 'All invented in Ancient China!' },
+        { q: 'The Great Wall protected China from…', choices: ['Invaders from the north', 'Floods', 'Rain', 'Dragons'], answer: 0, explain: 'It guarded against northern invaders.' },
+        { q: 'Like Egypt\u2019s Nile, China\u2019s Huang He was important because…', choices: ['It flooded and watered the farms', 'It was a wall', 'It was made of silk', 'It had no water'], answer: 0, explain: 'River valleys = rich soil = farming = civilizations!' }
       ]}
     }
   }
