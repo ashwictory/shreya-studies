@@ -12,6 +12,17 @@ const EXAMS = [
 
 const WEEKS = [
 
+  /* ============ WINTER BREAK DEC 20 – JAN 3: light review + sneak peek ============ */
+  {
+    id: '2026-12-20', start: '2026-12-20', end: '2027-01-03', summary: 'Winter break! ❄️ Easy review days — plus a sneaky head-start on times tables for January.',
+    everyday: [
+      { content: 'times', learn: 'times-learn-1', activities: ['times-quiz-1'], minutes: 15, why: 'Sneak peek: times tables (head start for the Jan 19 test!)' },
+      { content: 'fractions', learn: null, activities: ['frac-match-equals', 'frac-shade'], minutes: 15, why: 'Fraction fun — keep December\u2019s skills' },
+      { content: 'watercycle', learn: null, activities: ['wc-match', 'wc-quiz-1'], minutes: 15, why: 'You learned this! Show it off' },
+      { content: 'ela', learn: null, activities: ['ela-vocab-match'], minutes: 15, why: 'Word games' }
+    ]
+  },
+
   /* ============ WEEK OF JAN 4 – JAN 10: multiplication, data, China intro ============ */
   {
     id: '2027-01-04', start: '2027-01-04', end: '2027-01-10', summary: 'Welcome back! New math: times tables & data graphs. New history: Ancient China 🏮',
