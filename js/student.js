@@ -375,6 +375,7 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
     if (act.type === 'quiz') return runQuiz(i, b, activityId, act, startedAt, timerId);
     if (act.type === 'match') return runMatch(i, b, activityId, act, startedAt, timerId);
     if (act.type === 'shade') return runShade(i, b, activityId, act, startedAt, timerId);
+    if (act.type === 'picto') return runPicto(i, b, activityId, act, startedAt, timerId);
     finishBlock(i, b, startedAt, timerId);
   }
 
@@ -536,6 +537,62 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
         fb.appendChild(nxt);
       };
       stage.querySelector('.quiz-card').appendChild(check);
+    }
+    draw();
+  }
+
+  /* Pictograph activity: a real graph card stays on screen while she answers
+     a series of questions about it. */
+  function runPicto(i, b, activityId, act, startedAt, timerId) {
+    const questions = App.shuffle(act.questions.map(q => Object.assign({}, q)));
+    let idx = 0, right = 0, wrong = 0;
+    const stage = $('#stage');
+    function graphHtml() {
+      const rows = act.rows.map(r =>
+        `<div class="picto-row"><span class="picto-label">${App.esc(r.label)}</span>` +
+        `<span class="picto-syms">${r.sym.repeat(r.count)}</span></div>`).join('');
+      return `<div class="card picto-card">
+        <div class="picto-title">${App.esc(act.title)}</div>
+        <div class="picto-key">${act.rows[0].sym} = ${act.key}</div>
+        ${rows}
+      </div>`;
+    }
+    function draw() {
+      if (idx >= questions.length) {
+        saveBlockResult(i, b, activityId, startedAt, { right, wrong });
+        return finishWithPadding(i, b, startedAt, timerId);
+      }
+      const q = questions[idx];
+      const choices = App.shuffle(q.choices.map((c, ci) => ({ c, ci })));
+      stage.innerHTML = graphHtml() + `
+        <div class="card quiz-card">
+          <div class="quiz-count">${idx + 1} / ${questions.length} <button class="listen-btn" id="listenBtn">🔊 Listen</button></div>
+          <h2>${App.esc(q.q)}</h2>
+          <div class="choices">${choices.map(ch => `<button class="choice" data-ci="${ch.ci}">${App.esc(ch.c)}</button>`).join('')}</div>
+          <div id="feedback"></div>
+        </div>`;
+      $('#listenBtn').onclick = () => App.speak('Look at the graph. ' + q.q + '. Your choices: ' + choices.map(ch => ch.c).join('. '));
+      stage.querySelectorAll('.choice').forEach(btn => btn.onclick = () => {
+        if (btn.disabled) return;
+        stage.querySelectorAll('.choice').forEach(x => x.disabled = true);
+        const ok = Number(btn.dataset.ci) === q.answer;
+        btn.classList.add(ok ? 'right' : 'wrongpick');
+        if (ok) right++; else wrong++;
+        const fb = $('#feedback');
+        fb.innerHTML = ok
+          ? `<div class="fb good">✅ Yes! ${App.esc(q.explain)}</div>`
+          : `<div class="fb oops">🙈 Not quite — ${App.esc(q.explain)}</div>`;
+        App.speak((ok ? 'Correct! ' : 'Not quite. ') + q.explain);
+        if (!ok && !act.practice) {
+          state.retryQueue[activityId + '~' + q.qi] = { subject: b.content, q: q.q, choices: q.choices, answer: q.answer, explain: q.explain, added: today() };
+          saveState();
+        }
+        progress.answers[activityId + '~' + q.qi] = ok; saveProgress();
+        const nxt = document.createElement('button');
+        nxt.className = 'big-btn'; nxt.textContent = idx + 1 < questions.length ? 'Next question →' : 'Finish mission 🎉';
+        nxt.onclick = () => { idx++; draw(); };
+        fb.appendChild(nxt);
+      });
     }
     draw();
   }

@@ -17,7 +17,7 @@ const WEEKS = [
     id: '2026-12-20', start: '2026-12-20', end: '2027-01-03', summary: 'Winter break! ❄️ Easy review days — plus a sneaky head-start on times tables for January.',
     everyday: [
       { content: 'times', learn: 'times-learn-1', activities: ['times-quiz-1'], minutes: 15, why: 'Head start: times tables (test Jan 19!)' },
-      { content: 'data', learn: 'data-learn-1', activities: ['data-quiz-1'], minutes: 15, why: 'New unit: the data cycle & pictographs' },
+      { content: 'data', learn: 'data-learn-2', activities: ['data-picto-1', 'data-picto-2'], minutes: 15, why: 'Read a real pictograph!' },
       { content: 'china', learn: 'china-learn-1', activities: ['china-quiz-geo'], minutes: 15, why: 'New unit: Ancient China 🏮' },
       { content: 'ela', learn: null, activities: ['ela-vocab-match'], minutes: 15, why: 'Brand new Unit 4 vocab' }
     ]

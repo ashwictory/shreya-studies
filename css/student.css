@@ -256,3 +256,11 @@ textarea {
   font-size: 16px; font-weight: 600; padding: 12px; margin: 4px 0 12px; background: #f8f7ff;
 }
 .tb-label { font-weight: 800; }
+
+/* pictograph card */
+.picto-card { background: #fffdf5; border-color: #f0dfae; }
+.picto-title { font-size: 20px; font-weight: 800; color: var(--ink); text-align: center; }
+.picto-key { text-align: center; font-weight: 800; color: #b07800; background: #fff3c2; border-radius: 12px; padding: 4px 12px; margin: 8px auto 10px; width: fit-content; }
+.picto-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.picto-label { min-width: 90px; font-weight: 800; color: var(--ink); }
+.picto-syms { font-size: 26px; letter-spacing: 2px; line-height: 1.3; }

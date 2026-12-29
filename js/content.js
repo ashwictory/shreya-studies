@@ -488,6 +488,33 @@ const CONTENT = {
       }
     },
     activities: {
+      'data-picto-1': { type: 'picto', title: 'Favorite Fruit', key: 2, rows: [
+        { sym: '🍎', label: 'Apples', count: 3 }, { sym: '🍌', label: 'Bananas', count: 2 }, { sym: '🍇', label: 'Grapes', count: 4 }
+      ], questions: [
+        { q: 'How many votes did APPLES get?', choices: ['3', '6', '2', '9'], answer: 1, explain: '3 pictures × 2 votes each = 6 votes.' },
+        { q: 'How many votes did GRAPES get?', choices: ['4', '8', '6', '12'], answer: 1, explain: '4 pictures × 2 = 8 votes.' },
+        { q: 'Which fruit is the MOST popular?', choices: ['Grapes 🍇', 'Apples 🍎', 'Bananas 🍌'], answer: 0, explain: 'Grapes have the most pictures — 4 rows worth, 8 votes!' },
+        { q: 'How many MORE votes did grapes get than bananas?', choices: ['4', '2', '8', '6'], answer: 0, explain: 'Grapes 8, bananas 4. 8 − 4 = 4 more — two more pictures!' },
+        { q: 'How many kids voted in ALL?', choices: ['18', '9', '16', '20'], answer: 0, explain: '6 + 4 + 8 = 18 votes total.' }
+      ]},
+      'data-picto-2': { type: 'picto', title: 'Class Pets', key: 5, rows: [
+        { sym: '🐶', label: 'Dogs', count: 4 }, { sym: '🐱', label: 'Cats', count: 2 }, { sym: '🐟', label: 'Fish', count: 3 }
+      ], questions: [
+        { q: 'How many kids have DOGS?', choices: ['4', '20', '9', '15'], answer: 1, explain: '4 pictures × 5 votes = 20.' },
+        { q: 'Which pet got the FEWEST votes?', choices: ['Cats 🐱', 'Dogs 🐶', 'Fish 🐟'], answer: 0, explain: 'Cats have the fewest pictures — only 2, so 10 votes.' },
+        { q: 'How many kids have dogs OR fish?', choices: ['35', '20', '7', '45'], answer: 0, explain: '20 + 15 = 35.' },
+        { q: 'How many more kids have dogs than cats?', choices: ['10', '2', '5', '20'], answer: 0, explain: '20 − 10 = 10 more — two more pictures × 5.' },
+        { q: 'How many kids voted in ALL?', choices: ['45', '9', '35', '25'], answer: 0, explain: '20 + 10 + 15 = 45.' }
+      ]},
+      'data-picto-3': { type: 'picto', title: 'Sunny Days This Summer', key: 10, rows: [
+        { sym: '☀️', label: 'June', count: 3 }, { sym: '☀️', label: 'July', count: 6 }, { sym: '☀️', label: 'August', count: 5 }
+      ], questions: [
+        { q: 'How many sunny days did JUNE have?', choices: ['3', '30', '13', '6'], answer: 1, explain: '3 pictures × 10 = 30.' },
+        { q: 'Which month had the MOST sunny days?', choices: ['July', 'June', 'August'], answer: 0, explain: 'July has the most pictures — 6 × 10 = 60 days!' },
+        { q: 'How many more sunny days did July have than June?', choices: ['30', '3', '10', '60'], answer: 0, explain: '60 − 30 = 30 — three more pictures × 10.' },
+        { q: 'August + June together had how many?', choices: ['80', '8', '35', '110'], answer: 0, explain: '50 + 30 = 80.' },
+        { q: 'Sunny days in July are how many MORE than the days it rained, if it rained 25 days?', choices: ['35', '60', '85', '25'], answer: 0, explain: '60 − 25 = 35 more sunny days.' }
+      ]},
       'data-quiz-1': { type: 'quiz', title: 'Pictograph Detective', questions: [
         { q: 'Favorite fruit pictograph (🍎 = 2 votes): apples 🍎🍎🍎, bananas 🍌🍌. How many votes for apples?', choices: ['3', '6', '2', '5'], answer: 1, explain: '3 pictures × 2 votes each = 6 votes.' },
         { q: 'Same graph: 🍎🍎🍎 apples, 🍌🍌 bananas. How many MORE votes did apples get?', choices: ['1', '2', '6', '4'], answer: 1, explain: 'Apples 6, bananas 4. 6 − 4 = 2 more — one more picture!' },
