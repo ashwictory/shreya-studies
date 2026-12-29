@@ -553,7 +553,8 @@ const MASCOTS = ['🦊', '🐨', '🦉', '🐼', '🐙', '🦄', '🐸', '🦁',
         `<span class="picto-syms">${r.sym.repeat(r.count)}</span></div>`).join('');
       return `<div class="card picto-card">
         <div class="picto-title">${App.esc(act.title)}</div>
-        <div class="picto-key">${act.rows[0].sym} = ${act.key}</div>
+        <div class="picto-key">KEY: ${act.rows[0].sym} = ${act.key} ${act.unit || 'votes'}</div>
+        <div class="picto-note">Every picture in this graph is worth the same — ${act.rows[0].sym} = ${act.key}!</div>
         ${rows}
       </div>`;
     }
